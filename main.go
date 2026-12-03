@@ -11,6 +11,7 @@ import (
 
 	"github.com/Nooby/AoC26/day1"
 	"github.com/Nooby/AoC26/day2"
+	"github.com/Nooby/AoC26/day3"
 )
 
 type solver func(io.ReadSeeker) error
@@ -18,6 +19,7 @@ type solver func(io.ReadSeeker) error
 var solvers = map[int]solver{
 	1: day1.Solve,
 	2: day2.Solve,
+	3: day3.Solve,
 }
 
 func main() {

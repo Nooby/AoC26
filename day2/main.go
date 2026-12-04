@@ -2,9 +2,10 @@ package day2
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"log"
+
+	"github.com/Nooby/AoC26/Types"
 )
 
 var positions = map[rune]int{
@@ -16,7 +17,7 @@ var positions = map[rune]int{
 	'v': 5,
 }
 
-func part1(r io.Reader) {
+func part1(r io.Reader) int {
 	current := 0
 	total := 0
 	reader := bufio.NewReader(r)
@@ -39,10 +40,10 @@ func part1(r io.Reader) {
 		log.Printf("Instruction: %c, Current: %d, Target: %d, Distance: %d, Total: %d\n", inst, current, target, dist, total)
 	}
 
-	fmt.Println("Part 1:", total)
+	return total
 }
 
-func part2(r io.Reader) {
+func part2(r io.Reader) int {
 	var remaining [6]int
 	reader := bufio.NewReader(r)
 	instCount := 0
@@ -86,15 +87,23 @@ func part2(r io.Reader) {
 		log.Printf("Step: %d, Current: %d, BestIndex: %d, BestDistance: %d, Total: %d, Remaining: %v\n", step+1, current, bestIndex, bestDistance, total, remaining)
 	}
 
-	fmt.Println("Part 2:", total)
+	return total
 }
 
-func Solve(r io.ReadSeeker) error {
-	part1(r)
-	_, err := r.Seek(0, io.SeekStart) // Reset the reader to the beginning for part 2
-	if err != nil {
-		return fmt.Errorf("failed to reset reader: %w", err)
+func Solve(r io.ReadSeeker) (Types.Part, Types.Part, error) {
+	p1 := func() int {
+		res := part1(r)
+		return res
 	}
-	part2(r)
-	return nil
+	p2 := func() int {
+		_, err := r.Seek(0, io.SeekStart) // Reset the reader to the beginning for part 2
+		if err != nil {
+			log.Printf("failed to reset reader: %s", err)
+			return 0
+		}
+		res := part2(r)
+		return res
+	}
+	return p1, p2, nil
+
 }

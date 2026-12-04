@@ -2,10 +2,11 @@ package day1
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"log"
 	"strconv"
+
+	"github.com/Nooby/AoC26/Types"
 )
 
 type entry struct {
@@ -13,7 +14,7 @@ type entry struct {
 	value int
 }
 
-func Solve(r io.ReadSeeker) error {
+func Solve(r io.ReadSeeker) (Types.Part, Types.Part, error) {
 	d := make(map[string]int)
 
 	s := bufio.NewScanner(r)
@@ -34,32 +35,36 @@ func Solve(r io.ReadSeeker) error {
 		}
 	}
 
-	top := make([]entry, 0, 3)
-	if len(list) > 3 {
-		top = list[:3]
+	part1 := func() int {
+		top := make([]entry, 0, 3)
+		if len(list) > 3 {
+			top = list[:3]
+		}
+		res := 1
+		log.Printf("Top 3 IDs:")
+		for _, e := range top {
+			log.Printf("%s: %d", e.key, e.value)
+			i, _ := strconv.Atoi(e.key)
+			res *= i
+		}
+		return res
 	}
-	start := len(list) - 3
-	if start < 0 {
-		start = 0
-	}
-	bot := list[start:]
 
-	res := 1
-	log.Printf("Top 3 IDs:")
-	for _, e := range top {
-		log.Printf("%s: %d", e.key, e.value)
-		i, _ := strconv.Atoi(e.key)
-		res *= i
-	}
-	fmt.Printf("Part 1: %d\n", res)
+	part2 := func() int {
+		start := len(list) - 3
+		if start < 0 {
+			start = 0
+		}
+		bot := list[start:]
 
-	res = 1
-	log.Printf("Least 3 IDs:")
-	for _, e := range bot {
-		log.Printf("%s: %d", e.key, e.value)
-		i, _ := strconv.Atoi(e.key)
-		res *= i
+		res := 1
+		log.Printf("Least 3 IDs:")
+		for _, e := range bot {
+			log.Printf("%s: %d", e.key, e.value)
+			i, _ := strconv.Atoi(e.key)
+			res *= i
+		}
+		return res
 	}
-	fmt.Printf("Part 2: %d\n", res)
-	return nil
+	return part1, part2, nil
 }

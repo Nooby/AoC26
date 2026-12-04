@@ -5,6 +5,8 @@ import (
 	"io"
 	"log"
 	"strings"
+
+	"github.com/Nooby/AoC26/Types"
 )
 
 func ParseInput(r io.Reader) ([][]bool, error) {
@@ -126,12 +128,15 @@ func CountRotatedSquares(grid [][]bool) int {
 	return count / 2 // Each square is counted twice
 }
 
-func Solve(r io.ReadSeeker) error {
+func Solve(r io.ReadSeeker) (Types.Part, Types.Part, error) {
 	grid, err := ParseInput(r)
 	if err != nil {
-		return fmt.Errorf("failed to parse input: %w", err)
+		return nil, nil, fmt.Errorf("failed to parse input: %w", err)
 	}
-	fmt.Printf("Part 1: %v\n", CountGridAlignedSquares(grid))
-	fmt.Printf("Part 2: %v\n", CountRotatedSquares(grid))
-	return nil
+	return func() int {
+			return CountGridAlignedSquares(grid)
+		},
+		func() int {
+			return CountRotatedSquares(grid)
+		}, nil
 }

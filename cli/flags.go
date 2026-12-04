@@ -2,67 +2,69 @@ package cli
 
 import (
 	"bytes"
-	"flag"
 	"fmt"
 	"io"
 	"log"
 	"os"
 	"strconv"
+
+	"github.com/Nooby/AoC26/cli/Types"
+	"github.com/spf13/cobra"
 )
 
-func ParseFlags() (Runner, int, io.ReadSeeker, error) {
-	verbose := flag.Bool("v", false, "print verbose runner information")
-	timed := flag.Bool("t", false, "time each part of the solution")
-	inputFile := flag.String("f", "input.txt", "input file (defaults to dayN/input.txt)")
-	inputString := flag.String("s", "", "use this string as input instead of a file")
-	flag.Parse()
+func NewCommand(solvers map[int]Types.Solver) *cobra.Command {
+	var verbose, timed bool
+	var inputFile, inputString string
 
-	if flag.NArg() != 1 {
-		return nil, 0, nil, fmt.Errorf("usage: go run . [-v] [-f input-file | -s input-string] <day>")
+	cmd := &cobra.Command{
+		Use:           "aoc [flags] <day>",
+		Short:         "Run an Advent of Code solution",
+		SilenceErrors: true,
+		SilenceUsage:  true,
+		Args: func(cmd *cobra.Command, args []string) error {
+			if len(args) != 1 {
+				return fmt.Errorf("usage: go run . [-v] [-f input-file | -s input-string] <day>")
+			}
+			return nil
+		},
+		RunE: func(cmd *cobra.Command, args []string) error {
+			day, err := strconv.Atoi(args[0])
+			if err != nil {
+				return fmt.Errorf("invalid day %q", args[0])
+			}
+			if cmd.Flags().Changed("file") && cmd.Flags().Changed("string") {
+				return fmt.Errorf("use either -f or -s, not both")
+			}
+			if !verbose {
+				log.SetOutput(io.Discard)
+			}
+
+			var inputReader io.ReadSeeker
+			if inputString != "" {
+				inputReader = bytes.NewReader([]byte(inputString))
+			} else {
+				inputPath := fmt.Sprintf("day%d/%s", day, inputFile)
+				input, err := os.ReadFile(inputPath)
+				if err != nil {
+					return fmt.Errorf("read %s: %w", inputPath, err)
+				}
+				inputReader = bytes.NewReader(input)
+			}
+
+			solver, ok := solvers[day]
+			if !ok {
+				return fmt.Errorf("no solver for day %d", day)
+			}
+			if timed {
+				return TimedRunner(solver, inputReader)
+			}
+			return UntimedRunner(solver, inputReader)
+		},
 	}
 
-	day, err := strconv.Atoi(flag.Arg(0))
-	if err != nil {
-		return nil, 0, nil, fmt.Errorf("invalid day %q", flag.Arg(0))
-	}
-
-	inputFileSet, inputStringSet := false, false
-	flag.Visit(func(f *flag.Flag) {
-		switch f.Name {
-		case "f":
-			inputFileSet = true
-		case "s":
-			inputStringSet = true
-		}
-	})
-
-	if inputFileSet && inputStringSet {
-		return nil, 0, nil, fmt.Errorf("use either -f or -s, not both")
-	}
-
-	if !*verbose {
-		log.SetOutput(io.Discard)
-	}
-
-	var inputReader io.ReadSeeker
-
-	if *inputString != "" {
-		inputReader = bytes.NewReader([]byte(*inputString))
-	} else {
-		inputPath := fmt.Sprintf("day%d/%s", day, *inputFile)
-		input, err := os.ReadFile(inputPath)
-		if err != nil {
-			return nil, 0, nil, fmt.Errorf("read %s: %w", inputPath, err)
-		}
-		inputReader = bytes.NewReader(input)
-	}
-
-	var run Runner
-	if *timed {
-		run = TimedRunner
-	} else {
-		run = UntimedRunner
-	}
-
-	return run, day, inputReader, nil
+	cmd.Flags().BoolVarP(&verbose, "verbose", "v", false, "print verbose runner information")
+	cmd.Flags().BoolVarP(&timed, "timed", "t", false, "time each part of the solution")
+	cmd.Flags().StringVarP(&inputFile, "file", "f", "input.txt", "input file (defaults to dayN/input.txt)")
+	cmd.Flags().StringVarP(&inputString, "string", "s", "", "use this string as input instead of a file")
+	return cmd
 }

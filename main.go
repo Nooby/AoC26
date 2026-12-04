@@ -18,17 +18,7 @@ var solvers = map[int]Types.Solver{
 }
 
 func main() {
-	run, day, inputReader, err := cli.ParseFlags()
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
-		os.Exit(1)
-	}
-	dayFunc, ok := solvers[day]
-	if !ok {
-		fmt.Fprintln(os.Stderr, "error: no solver for day", day)
-		os.Exit(1)
-	}
-	if err := run(dayFunc, inputReader); err != nil {
+	if err := cli.NewCommand(solvers).Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}

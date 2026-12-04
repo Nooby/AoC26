@@ -6,7 +6,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/Nooby/AoC26/Types"
+	"github.com/Nooby/AoC26/cli/Types"
 )
 
 func ParseInput(r io.Reader) ([][]bool, error) {

@@ -20,7 +20,7 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 		Use:           "aoc [flags] <day>",
 		Short:         "Run an Advent of Code solution",
 		SilenceErrors: true,
-		SilenceUsage:  true,
+		SilenceUsage:  false,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return fmt.Errorf("usage: go run . [-v] [-f input-file | -s input-string] <day>")
@@ -64,7 +64,7 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 
 	cmd.Flags().BoolVarP(&verbose, "verbose", "v", false, "print verbose runner information")
 	cmd.Flags().BoolVarP(&timed, "timed", "t", false, "time each part of the solution")
-	cmd.Flags().StringVarP(&inputFile, "file", "f", "input.txt", "input file (defaults to dayN/input.txt)")
+	cmd.Flags().StringVarP(&inputFile, "file", "f", "input.txt", "input file to use for the solution")
 	cmd.Flags().StringVarP(&inputString, "string", "s", "", "use this string as input instead of a file")
 	return cmd
 }

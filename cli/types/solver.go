@@ -1,4 +1,4 @@
-package Types
+package types
 
 import "io"
 

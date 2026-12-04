@@ -6,7 +6,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/Nooby/AoC26/cli/Types"
+	"github.com/Nooby/AoC26/cli/types"
 )
 
 func Steps(barcode string) int {
@@ -53,7 +53,7 @@ func Part2(barcodes []string) int {
 	return Steps(barcode)
 }
 
-func Solve(r io.ReadSeeker) (Types.Part, Types.Part, error) {
+func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 	barcodes := make([]string, 0)
 	s := bufio.NewScanner(r)
 	for s.Scan() {

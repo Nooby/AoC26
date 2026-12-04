@@ -5,14 +5,14 @@ import (
 	"os"
 
 	cli "github.com/Nooby/AoC26/cli"
-	"github.com/Nooby/AoC26/cli/Types"
+	"github.com/Nooby/AoC26/cli/types"
 	"github.com/Nooby/AoC26/day1"
 	"github.com/Nooby/AoC26/day2"
 	"github.com/Nooby/AoC26/day3"
 	"github.com/Nooby/AoC26/day4"
 )
 
-var solvers = map[int]Types.Solver{
+var solvers = map[int]types.Solver{
 	1: day1.Solve,
 	2: day2.Solve,
 	3: day3.Solve,

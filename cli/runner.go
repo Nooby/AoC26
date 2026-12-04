@@ -5,12 +5,12 @@ import (
 	"io"
 	"time"
 
-	"github.com/Nooby/AoC26/cli/Types"
+	"github.com/Nooby/AoC26/cli/types"
 )
 
-type Runner func(Types.Solver, io.ReadSeeker) error
+type Runner func(types.Solver, io.ReadSeeker) error
 
-func UntimedRunner(dayFunc Types.Solver, inputReader io.ReadSeeker) error {
+func UntimedRunner(dayFunc types.Solver, inputReader io.ReadSeeker) error {
 	part1, part2, err := dayFunc(inputReader)
 	if err != nil {
 		return fmt.Errorf("solver error: %w", err)
@@ -25,7 +25,7 @@ func UntimedRunner(dayFunc Types.Solver, inputReader io.ReadSeeker) error {
 	return nil
 }
 
-func TimedRunner(dayFunc Types.Solver, inputReader io.ReadSeeker) error {
+func TimedRunner(dayFunc types.Solver, inputReader io.ReadSeeker) error {
 	timeInit := time.Now()
 	part1, part2, err := dayFunc(inputReader)
 	fmt.Printf("Init time: %s\n", time.Since(timeInit))

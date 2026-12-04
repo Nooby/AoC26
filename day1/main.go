@@ -6,7 +6,7 @@ import (
 	"log"
 	"strconv"
 
-	"github.com/Nooby/AoC26/cli/Types"
+	"github.com/Nooby/AoC26/cli/types"
 )
 
 type entry struct {
@@ -14,7 +14,7 @@ type entry struct {
 	value int
 }
 
-func Solve(r io.ReadSeeker) (Types.Part, Types.Part, error) {
+func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 	d := make(map[string]int)
 
 	s := bufio.NewScanner(r)

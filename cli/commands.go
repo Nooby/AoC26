@@ -8,11 +8,11 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/Nooby/AoC26/cli/Types"
+	"github.com/Nooby/AoC26/cli/types"
 	"github.com/spf13/cobra"
 )
 
-func NewCommand(solvers map[int]Types.Solver) *cobra.Command {
+func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 	var verbose, timed bool
 	var inputFile, inputString string
 

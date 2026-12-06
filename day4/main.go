@@ -60,10 +60,10 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		line := s.Text()
 		barcodes = append(barcodes, line)
 	}
-	p1 := func() int {
+	p1 := func() any {
 		return Part1(barcodes)
 	}
-	p2 := func() int {
+	p2 := func() any {
 		return Part2(barcodes)
 	}
 	return p1, p2, nil

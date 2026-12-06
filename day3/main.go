@@ -133,10 +133,10 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to parse input: %w", err)
 	}
-	return func() int {
+	return func() any {
 			return CountGridAlignedSquares(grid)
 		},
-		func() int {
+		func() any {
 			return CountRotatedSquares(grid)
 		}, nil
 }

@@ -59,6 +59,10 @@ func BFSDistance(graph map[int][]int, start int) map[int]int {
 
 type Coord [2]int
 
+func (c Coord) String() string {
+	return fmt.Sprintf("%d,%d", c[0], c[1])
+}
+
 func UntangleGrid(graph map[int][]int) ([][]int, map[int]Coord) {
 	count := len(graph)
 	size := int(math.Sqrt(float64(count)))
@@ -218,11 +222,11 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 	log.Printf("Graph: %v\n", graph)
 	grid, coordinates := UntangleGrid(graph)
 
-	p1 := func() int {
+	p1 := func() any {
 		middle := len(grid) / 2
 		return grid[middle][middle]
 	}
-	p2 := func() int {
+	p2 := func() any {
 		targets := map[int]Coord{
 			1: {47, 30},
 			2: {29, 59},
@@ -235,12 +239,10 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		}
 		log.Printf("Grid oriented with %s\n", rotation)
 		log.Printf("Oriented coordinates: %v\n", oriented[1])
-		log.Printf("Oriented coordinates: %v\n", oriented[2])
 		log.Printf("Oriented coordinates: %v\n", oriented[3])
 
 		c := oriented[2026]
-		fmt.Printf("Node 2026 is at (%d,%d)\n", c[0], c[1])
-		return 0
+		return c
 	}
 	return p1, p2, nil
 }

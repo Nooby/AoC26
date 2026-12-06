@@ -35,7 +35,7 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		}
 	}
 
-	part1 := func() int {
+	part1 := func() any {
 		top := make([]entry, 0, 3)
 		if len(list) > 3 {
 			top = list[:3]
@@ -50,7 +50,7 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		return res
 	}
 
-	part2 := func() int {
+	part2 := func() any {
 		start := len(list) - 3
 		if start < 0 {
 			start = 0

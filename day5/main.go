@@ -71,10 +71,10 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		return nil, nil, err
 	}
 	log.Printf("Parsed %d buttons", len(buttons))
-	p1 := func() int {
+	p1 := func() any {
 		return Part1(buttons)
 	}
-	p2 := func() int {
+	p2 := func() any {
 		return Part2(buttons)
 	}
 

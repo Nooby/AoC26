@@ -91,11 +91,11 @@ func part2(r io.Reader) int {
 }
 
 func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
-	p1 := func() int {
+	p1 := func() any {
 		res := part1(r)
 		return res
 	}
-	p2 := func() int {
+	p2 := func() any {
 		_, err := r.Seek(0, io.SeekStart) // Reset the reader to the beginning for part 2
 		if err != nil {
 			log.Printf("failed to reset reader: %s", err)

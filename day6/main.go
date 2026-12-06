@@ -13,6 +13,7 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		return nil, nil, err
 	}
 	log.Printf("Graph: %v\n", graph)
+	renderDot(graph)
 	grid, coordinates := UntangleGrid(graph)
 
 	p1 := func() any {

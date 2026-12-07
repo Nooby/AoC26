@@ -12,6 +12,7 @@ import (
 	"github.com/Nooby/AoC26/day4"
 	"github.com/Nooby/AoC26/day5"
 	"github.com/Nooby/AoC26/day6"
+	"github.com/Nooby/AoC26/day7"
 )
 
 var solvers = map[int]types.Solver{
@@ -21,6 +22,7 @@ var solvers = map[int]types.Solver{
 	4: day4.Solve,
 	5: day5.Solve,
 	6: day6.Solve,
+	7: day7.Solve,
 }
 
 func main() {

@@ -37,6 +37,7 @@ func (k Kind) String() string {
 
 type Instruction struct {
 	Kind Kind
+	Name string
 
 	Point Coord
 
@@ -57,6 +58,12 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		coord, _ := Search(m, "SHOVEL")
 		return coord
 	}
-
-	return p1, nil, nil
+	p2 := func() any {
+		coord, err := Part2(m)
+		if err != nil {
+			return err
+		}
+		return coord
+	}
+	return p1, p2, nil
 }

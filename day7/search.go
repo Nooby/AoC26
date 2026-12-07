@@ -5,7 +5,9 @@ import (
 	"slices"
 )
 
-func Search(m map[string]Instruction, target string) (Coord, bool) {
+// Search computes the coordinates of the target based on the provided instructions.
+// Can only handle Part 1.
+func Search(m map[string][]Instruction, target string) (Coord, bool) {
 	if _, ok := m[target]; !ok {
 		log.Printf("Target %s not found in instructions", target)
 		return Coord{}, false
@@ -17,9 +19,14 @@ func Search(m map[string]Instruction, target string) (Coord, bool) {
 		current := queue[0]
 		queue = queue[1:]
 
-		instruction, ok := m[current]
+		instructions, ok := m[current]
 		if !ok {
 			continue
+		}
+		instruction := instructions[0]
+		if len(instructions) > 1 {
+			log.Printf("Warning: Multiple instructions for %s, using the first one", current)
+			return Coord{}, false
 		}
 
 		switch instruction.Kind {
@@ -39,29 +46,34 @@ func Search(m map[string]Instruction, target string) (Coord, bool) {
 		current := deps[0]
 		deps = deps[1:]
 
-		instruction, ok := m[current]
+		instructions, ok := m[current]
 		if !ok {
 			continue
+		}
+		instruction := instructions[0]
+		if len(instructions) > 1 {
+			log.Printf("Warning: Multiple instructions for %s, using the first one", current)
+			return Coord{}, false
 		}
 
 		switch instruction.Kind {
 		case OffsetFrom:
-			from := m[instruction.From]
+			from := m[instruction.From][0]
 
 			instruction.Point[0] = from.Point[0] + instruction.Delta[0]
 			instruction.Point[1] = from.Point[1] + instruction.Delta[1]
-			m[current] = instruction
+			m[current] = []Instruction{instruction}
 		case Between:
-			left := m[instruction.Left]
-			right := m[instruction.Right]
+			left := m[instruction.Left][0]
+			right := m[instruction.Right][0]
 
 			instruction.Point[0] = (left.Point[0] + right.Point[0]) / 2
 			instruction.Point[1] = (left.Point[1] + right.Point[1]) / 2
-			m[current] = instruction
+			m[current] = []Instruction{instruction}
 		}
 
 		log.Printf("Updated %s: %v", current, instruction.Point)
 	}
 
-	return m[target].Point, true
+	return m[target][0].Point, true
 }

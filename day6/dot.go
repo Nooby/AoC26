@@ -7,7 +7,10 @@ import (
 )
 
 func renderDot(graph map[int][]int) {
-	f, err := os.Create("day6_graph.dot")
+	if info, _ := os.Stat("misc"); !info.IsDir() {
+		return
+	}
+	f, err := os.Create("misc/day6_graph.dot")
 	if err != nil {
 		log.Fatalf("Failed to open graph.dot: %v\n", err)
 	}

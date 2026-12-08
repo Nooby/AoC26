@@ -8,7 +8,7 @@ import (
 	day1 "github.com/Nooby/AoC26/day01"
 	day2 "github.com/Nooby/AoC26/day02"
 	day3 "github.com/Nooby/AoC26/day03"
-	"github.com/Nooby/AoC26/day4"
+	day4 "github.com/Nooby/AoC26/day04"
 	"github.com/Nooby/AoC26/day5"
 	"github.com/Nooby/AoC26/day6"
 	"github.com/Nooby/AoC26/day7"

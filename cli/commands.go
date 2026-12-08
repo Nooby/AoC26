@@ -43,7 +43,7 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 			if inputString != "" {
 				inputReader = bytes.NewReader([]byte(inputString))
 			} else {
-				inputPath := fmt.Sprintf("day%d/%s", day, inputFile)
+				inputPath := fmt.Sprintf("day%02d/%s", day, inputFile)
 				input, err := os.ReadFile(inputPath)
 				if err != nil {
 					return fmt.Errorf("read %s: %w", inputPath, err)

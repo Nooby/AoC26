@@ -5,7 +5,7 @@ import (
 	"os"
 
 	cli "github.com/Nooby/AoC26/cli"
-	"github.com/Nooby/AoC26/day1"
+	day1 "github.com/Nooby/AoC26/day01"
 	"github.com/Nooby/AoC26/day2"
 	"github.com/Nooby/AoC26/day3"
 	"github.com/Nooby/AoC26/day4"

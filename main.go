@@ -12,7 +12,7 @@ import (
 	day5 "github.com/Nooby/AoC26/day05"
 	day6 "github.com/Nooby/AoC26/day06"
 	day7 "github.com/Nooby/AoC26/day07"
-	"github.com/Nooby/AoC26/day8"
+	day8 "github.com/Nooby/AoC26/day08"
 	"github.com/Nooby/AoC26/types"
 )
 

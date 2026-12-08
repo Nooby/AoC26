@@ -5,7 +5,7 @@ import (
 	"io"
 	"log"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
 
 var positions = map[rune]int{

@@ -5,7 +5,6 @@ import (
 	"os"
 
 	cli "github.com/Nooby/AoC26/cli"
-	"github.com/Nooby/AoC26/cli/types"
 	"github.com/Nooby/AoC26/day1"
 	"github.com/Nooby/AoC26/day2"
 	"github.com/Nooby/AoC26/day3"
@@ -13,6 +12,7 @@ import (
 	"github.com/Nooby/AoC26/day5"
 	"github.com/Nooby/AoC26/day6"
 	"github.com/Nooby/AoC26/day7"
+	"github.com/Nooby/AoC26/types"
 )
 
 var solvers = map[int]types.Solver{

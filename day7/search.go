@@ -3,14 +3,16 @@ package day7
 import (
 	"log"
 	"slices"
+
+	"github.com/Nooby/AoC26/types"
 )
 
 // Search computes the coordinates of the target based on the provided instructions.
 // Can only handle Part 1.
-func Search(m map[string][]Instruction, target string) (Coord, bool) {
+func Search(m map[string][]Instruction, target string) (types.Coord, bool) {
 	if _, ok := m[target]; !ok {
 		log.Printf("Target %s not found in instructions", target)
-		return Coord{}, false
+		return types.Coord{}, false
 	}
 	deps := []string{target}
 	queue := []string{target}
@@ -26,7 +28,7 @@ func Search(m map[string][]Instruction, target string) (Coord, bool) {
 		instruction := instructions[0]
 		if len(instructions) > 1 {
 			log.Printf("Warning: Multiple instructions for %s, using the first one", current)
-			return Coord{}, false
+			return types.Coord{}, false
 		}
 
 		switch instruction.Kind {
@@ -53,7 +55,7 @@ func Search(m map[string][]Instruction, target string) (Coord, bool) {
 		instruction := instructions[0]
 		if len(instructions) > 1 {
 			log.Printf("Warning: Multiple instructions for %s, using the first one", current)
-			return Coord{}, false
+			return types.Coord{}, false
 		}
 
 		switch instruction.Kind {

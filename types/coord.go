@@ -1,4 +1,4 @@
-package day6
+package types
 
 import "fmt"
 

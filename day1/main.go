@@ -6,7 +6,7 @@ import (
 	"log"
 	"strconv"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
 
 type entry struct {

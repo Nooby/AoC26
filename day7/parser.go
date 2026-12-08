@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"io"
 	"strings"
+
+	"github.com/Nooby/AoC26/types"
 )
 
 func Parse(r io.Reader) (map[string][]Instruction, error) {
@@ -51,8 +53,8 @@ func Parse(r io.Reader) (map[string][]Instruction, error) {
 	return instructions, nil
 }
 
-func parseCoord(s string) Coord {
-	var c Coord
+func parseCoord(s string) types.Coord {
+	var c types.Coord
 	_, _ = fmt.Sscanf(s, "%d,%d", &c[0], &c[1])
 	return c
 }

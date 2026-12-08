@@ -8,7 +8,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 	"github.com/spf13/cobra"
 )
 

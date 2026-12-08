@@ -4,7 +4,7 @@ import (
 	"io"
 	"log"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
 
 func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
@@ -21,7 +21,7 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		return grid[middle][middle]
 	}
 	p2 := func() any {
-		targets := map[int]Coord{
+		targets := map[int]types.Coord{
 			1: {47, 30},
 			2: {29, 59},
 			3: {56, 35},

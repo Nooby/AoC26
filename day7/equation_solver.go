@@ -4,11 +4,13 @@ import (
 	"fmt"
 	"maps"
 	"sort"
+
+	"github.com/Nooby/AoC26/types"
 )
 
 type equation struct {
 	coefficients map[int]int
-	result       Coord
+	result       types.Coord
 }
 
 func (e *equation) addCoefficient(index, value int) {
@@ -73,7 +75,7 @@ func firstCoefficient(coefficients map[int]int) int {
 	return first
 }
 
-func GaussianEliminationSolver(m map[string][]Instruction) (Coord, error) {
+func GaussianEliminationSolver(m map[string][]Instruction) (types.Coord, error) {
 	names := make(map[string]bool)
 	instructions := make([]Instruction, 0)
 	for instrustions := range maps.Values(m) {
@@ -95,7 +97,7 @@ func GaussianEliminationSolver(m map[string][]Instruction) (Coord, error) {
 		}
 	}
 	if !names["X"] {
-		return Coord{}, fmt.Errorf("no instruction references X")
+		return types.Coord{}, fmt.Errorf("no instruction references X")
 	}
 
 	orderedNames := []string{}
@@ -159,17 +161,17 @@ func GaussianEliminationSolver(m map[string][]Instruction) (Coord, error) {
 		}
 
 		if len(row.coefficients) == 0 && (row.result[0] != 0 || row.result[1] != 0) {
-			return Coord{}, fmt.Errorf("inconsistent position constraints")
+			return types.Coord{}, fmt.Errorf("inconsistent position constraints")
 		}
 	}
 
 	row, ok := pivots[indices["X"]]
 	if !ok {
-		return Coord{}, fmt.Errorf("position of X is not uniquely determined")
+		return types.Coord{}, fmt.Errorf("position of X is not uniquely determined")
 	}
 	coefficient := row.coefficients[indices["X"]]
 	if coefficient != 1 {
-		return Coord{}, fmt.Errorf("position of X is not uniquely determined")
+		return types.Coord{}, fmt.Errorf("position of X is not uniquely determined")
 	}
 
 	return row.result, nil

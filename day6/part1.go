@@ -3,9 +3,11 @@ package day6
 import (
 	"log"
 	"math"
+
+	"github.com/Nooby/AoC26/types"
 )
 
-func UntangleGrid(graph map[int][]int) ([][]int, map[int]Coord) {
+func UntangleGrid(graph map[int][]int) ([][]int, map[int]types.Coord) {
 	count := len(graph)
 	size := int(math.Sqrt(float64(count)))
 	if size*size != count {
@@ -44,7 +46,7 @@ func UntangleGrid(graph map[int][]int) ([][]int, map[int]Coord) {
 	distB := BFSDistance(graph, nB)
 	distC := BFSDistance(graph, nC)
 
-	coordinates := make(map[int]Coord)
+	coordinates := make(map[int]types.Coord)
 	grid := make([][]int, size)
 	for i := range grid {
 		grid[i] = make([]int, size)
@@ -56,7 +58,7 @@ func UntangleGrid(graph map[int][]int) ([][]int, map[int]Coord) {
 		xNum := dA - dB + size - 1
 		yNum := dA - dC + size - 1
 
-		coord := Coord{xNum / 2, yNum / 2}
+		coord := types.Coord{xNum / 2, yNum / 2}
 		coordinates[node] = coord
 		grid[coord[0]][coord[1]] = node
 		log.Printf("Node %d: (%d, %d)\n", node, coord[0], coord[1])

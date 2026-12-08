@@ -6,7 +6,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
 
 func ParseInput(r io.Reader) ([][]bool, error) {
@@ -76,8 +76,6 @@ func CountGridAlignedSquares(grid [][]bool) int {
 	return count
 }
 
-type point [2]int
-
 func CountRotatedSquares(grid [][]bool) int {
 	gridSize := len(grid)
 	if len(grid) == 0 || len(grid[0]) == 0 {
@@ -89,11 +87,11 @@ func CountRotatedSquares(grid [][]bool) int {
 		return row >= 0 && row < gridSize && col >= 0 && col < gridSize
 	}
 
-	var trees []point
+	var trees []types.Coord
 	for row := range grid {
 		for coll := range grid[row] {
 			if grid[row][coll] {
-				trees = append(trees, point{row, coll})
+				trees = append(trees, types.Coord{row, coll})
 			}
 		}
 	}

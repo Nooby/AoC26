@@ -5,7 +5,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
 
 type Runner func(types.Solver, io.ReadSeeker) error

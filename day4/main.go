@@ -6,7 +6,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
 
 func Steps(barcode string) int {

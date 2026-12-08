@@ -1,18 +1,11 @@
 package day7
 
 import (
-	"fmt"
 	"io"
 	"log"
 
-	"github.com/Nooby/AoC26/cli/types"
+	"github.com/Nooby/AoC26/types"
 )
-
-type Coord [2]int
-
-func (c Coord) String() string {
-	return fmt.Sprintf("%d,%d", c[0], c[1])
-}
 
 type Kind int
 
@@ -39,10 +32,10 @@ type Instruction struct {
 	Kind Kind
 	Name string
 
-	Point Coord
+	Point types.Coord
 
 	From  string
-	Delta Coord
+	Delta types.Coord
 
 	Left  string
 	Right string

@@ -59,7 +59,7 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 		return coord
 	}
 	p2 := func() any {
-		coord, err := Part2(m)
+		coord, err := GaussianEliminationSolver(m)
 		if err != nil {
 			return err
 		}

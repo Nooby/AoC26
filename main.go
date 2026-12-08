@@ -7,7 +7,7 @@ import (
 	cli "github.com/Nooby/AoC26/cli"
 	day1 "github.com/Nooby/AoC26/day01"
 	day2 "github.com/Nooby/AoC26/day02"
-	"github.com/Nooby/AoC26/day3"
+	day3 "github.com/Nooby/AoC26/day03"
 	"github.com/Nooby/AoC26/day4"
 	"github.com/Nooby/AoC26/day5"
 	"github.com/Nooby/AoC26/day6"

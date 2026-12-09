@@ -25,6 +25,9 @@ func AssertSolver(t *testing.T, solve types.Solver, input io.ReadSeeker, expecte
 		{"Part1", part1, expectedPart1},
 		{"Part2", part2, expectedPart2},
 	} {
+		if part.expected == nil {
+			t.Skipf("Skipping %s test because expected value is nil", part.name)
+		}
 		t.Run(part.name, func(t *testing.T) {
 			actual := part.run()
 			if !reflect.DeepEqual(actual, part.expected) {

@@ -3,6 +3,7 @@ package day9
 import (
 	"fmt"
 	"io"
+	"log"
 	"strings"
 
 	"github.com/Nooby/AoC26/types"
@@ -61,17 +62,42 @@ func (b Board) String() string {
 }
 
 func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
-	board, err := Parse(r)
-	if err != nil {
-		return nil, nil, fmt.Errorf("parsing input: %w", err)
-	}
+
 	p1 := func() any {
+		board, err := Parse(r)
+		if err != nil {
+			log.Printf("parsing input: %v", err)
+			return nil
+		}
 		fmt.Println(board.String())
-		fmt.Println("--------------------------------------------------------------------------------")
+		fmt.Println("----------------------------------------")
 		RepairBoard(board)
 		fmt.Println(board.String())
-		fmt.Println("--------------------------------------------------------------------------------")
+		fmt.Println("----------------------------------------")
 		return TotalCosts(board)
 	}
-	return p1, nil, nil
+
+	p2 := func() any {
+		_, err := r.Seek(0, io.SeekStart)
+		if err != nil {
+			log.Printf("seeking input: %v", err)
+			return nil
+		}
+		board, err := Parse(r)
+		if err != nil {
+			log.Printf("parsing input: %v", err)
+			return nil
+		}
+		RepairBoard(board)
+		log.Println("----------------------------------------")
+		if err := SolveSingleLoop(board); err != nil {
+			log.Printf("solving part 2: %v", err)
+			return 0
+		}
+		fmt.Println("----------------------------------------")
+		fmt.Println(board.String())
+		fmt.Println("----------------------------------------")
+		return TotalCosts(board)
+	}
+	return p1, p2, nil
 }

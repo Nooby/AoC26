@@ -45,22 +45,26 @@ func opposite(dir uint8) uint8 {
 	}
 }
 
+func adjacentPosition(x, y int, dir uint8) (int, int) {
+	switch dir {
+	case north:
+		y--
+	case east:
+		x++
+	case south:
+		y++
+	case west:
+		x--
+	}
+	return x, y
+}
+
 func inferTile(board Board, x, y int) Tile {
 	size := len(board)
 
 	var required, forbidden [4]bool
 	for _, dir := range directions {
-		nx, ny := x, y
-		switch dir {
-		case north:
-			ny--
-		case east:
-			nx++
-		case south:
-			ny++
-		case west:
-			nx--
-		}
+		nx, ny := adjacentPosition(x, y, dir)
 
 		if nx < 0 || ny < 0 || nx >= size || ny >= size {
 			forbidden[dir] = true

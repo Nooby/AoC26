@@ -1,7 +1,6 @@
 package day9
 
 import (
-	"fmt"
 	"io"
 	"log"
 	"strings"
@@ -69,11 +68,11 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 			log.Printf("parsing input: %v", err)
 			return nil
 		}
-		fmt.Println(board.String())
-		fmt.Println("----------------------------------------")
+		log.Println(board.String())
+		log.Println("----------------------------------------")
 		RepairBoard(board)
-		fmt.Println(board.String())
-		fmt.Println("----------------------------------------")
+		log.Println("\n" + board.String())
+		log.Println("----------------------------------------")
 		return TotalCosts(board)
 	}
 
@@ -89,14 +88,13 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 			return nil
 		}
 		RepairBoard(board)
-		log.Println("----------------------------------------")
 		if err := SolveSingleLoop(board); err != nil {
 			log.Printf("solving part 2: %v", err)
 			return 0
 		}
-		fmt.Println("----------------------------------------")
-		fmt.Println(board.String())
-		fmt.Println("----------------------------------------")
+		log.Println("----------------------------------------")
+		log.Println("\n" + board.String())
+		log.Println("----------------------------------------")
 		return TotalCosts(board)
 	}
 	return p1, p2, nil

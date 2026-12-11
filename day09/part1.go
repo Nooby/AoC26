@@ -123,7 +123,6 @@ func RepairBoard(board Board) {
 				board[row][col] = inferTile(board, col, row)
 				if board[row][col] != Damaged {
 					repairCount++
-					log.Printf("Updated tile at (%d, %d) to %s", col, row, board[row][col])
 				}
 			}
 		}

@@ -6,18 +6,6 @@ import (
 
 var pipeTiles = [...]Tile{NorthSouth, EastWest, NorthEast, NorthWest, SouthEast, SouthWest}
 
-func PrintDomains(domains []uint8, size int) {
-	// fmt.Println()
-	// for y := 0; y < size; y++ {
-	// 	for x := 0; x < size; x++ {
-	// 		fmt.Printf("%06b ", domains[y*size+x])
-	// 	}
-	// 	fmt.Println()
-	// }
-	// fmt.Println()
-	// fmt.Println()
-}
-
 func SolveSingleLoop(board Board) error {
 	size := len(board)
 
@@ -47,8 +35,6 @@ func SolveSingleLoop(board Board) error {
 			openCells++
 		}
 	}
-
-	PrintDomains(domains, size)
 
 	if openCells < 4 {
 		return fmt.Errorf("board has too few trace tiles for a loop")

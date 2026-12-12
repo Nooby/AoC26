@@ -1,0 +1,37 @@
+package day12
+
+import (
+	"fmt"
+	"strings"
+)
+
+type Tile byte
+
+const (
+	Path Tile = '.'
+	Wall Tile = '#'
+)
+
+type Room struct {
+	name     byte
+	template [][]byte
+	base     roomSummary
+}
+
+func (r Room) String() string {
+	return fmt.Sprintf("Room %q:\nTemplate:\n%s\n%s", string(r.name), r.RenderTemplate(), r.base)
+}
+
+func (r Room) RenderTemplate() string {
+	var out strings.Builder
+	for rowindex, row := range r.template {
+		if rowindex > 0 {
+			out.WriteByte('\n')
+		}
+		for _, tile := range row {
+			out.WriteByte(tile)
+		}
+	}
+
+	return out.String()
+}

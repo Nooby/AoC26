@@ -3,7 +3,6 @@ package day11
 import (
 	"bufio"
 	"io"
-	"log"
 	"strconv"
 	"strings"
 
@@ -12,10 +11,10 @@ import (
 
 type instruction struct {
 	operation   string
-	operand     int
+	operand     int64
 	accFirst    bool
 	cond        string
-	condOperand int
+	condOperand int64
 }
 
 func (i instruction) String() string {
@@ -24,10 +23,10 @@ func (i instruction) String() string {
 		sb.WriteString("acc = acc ")
 		sb.WriteString(i.operation)
 		sb.WriteString(" ")
-		sb.WriteString(strconv.Itoa(i.operand))
+		sb.WriteString(strconv.Itoa(int(i.operand)))
 	} else {
 		sb.WriteString("acc = ")
-		sb.WriteString(strconv.Itoa(i.operand))
+		sb.WriteString(strconv.Itoa(int(i.operand)))
 		sb.WriteString(" ")
 		sb.WriteString(i.operation)
 		sb.WriteString(" acc")
@@ -36,9 +35,14 @@ func (i instruction) String() string {
 		sb.WriteString(" if acc ")
 		sb.WriteString(i.cond)
 		sb.WriteString(" ")
-		sb.WriteString(strconv.Itoa(i.condOperand))
+		sb.WriteString(strconv.Itoa(int(i.condOperand)))
 	}
 	return sb.String()
+}
+
+func Atoi(s string) int64 {
+	i, _ := strconv.Atoi(s)
+	return int64(i)
 }
 
 func swap(s string) string {
@@ -72,18 +76,18 @@ func Parse(r io.ReadSeeker) ([]instruction, error) {
 			accFirst:  parts[2] == "acc",
 		}
 		if inst.accFirst {
-			inst.operand, _ = strconv.Atoi(parts[4])
+			inst.operand = Atoi(parts[4])
 		} else {
-			inst.operand, _ = strconv.Atoi(parts[2])
+			inst.operand = Atoi(parts[2])
 		}
 
 		if len(parts) > 5 {
 			inst.cond = parts[7]
 			if parts[6] == "acc" {
-				inst.condOperand, _ = strconv.Atoi(parts[8])
+				inst.condOperand = Atoi(parts[8])
 			} else {
 				inst.cond = swap(inst.cond)
-				inst.condOperand, _ = strconv.Atoi(parts[6])
+				inst.condOperand = Atoi(parts[6])
 			}
 		}
 		program = append(program, inst)
@@ -93,10 +97,12 @@ func Parse(r io.ReadSeeker) ([]instruction, error) {
 
 func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 	program, _ := Parse(r)
-	log.Printf("Program: %+v", program)
 	p1 := func() any {
 		return Part1(2026, program)
 	}
+	p2 := func() any {
+		return countLocationIDs(2026, program)
+	}
 
-	return p1, nil, nil
+	return p1, p2, nil
 }

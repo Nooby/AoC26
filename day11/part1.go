@@ -2,36 +2,39 @@ package day11
 
 import "log"
 
-func Part1(init int, program []instruction) int {
+func conditionMatches(acc int64, inst instruction) bool {
+	switch inst.cond {
+	case "":
+		return true
+	case "<":
+		return acc < inst.condOperand
+	case ">":
+		return acc > inst.condOperand
+	default:
+		panic("unknown condition: " + inst.cond)
+	}
+}
+
+func Part1(init int64, program []instruction) int64 {
 	acc := init
 	for _, inst := range program {
-		log.Println(inst.String())
-		switch inst.cond {
-		case "<":
-			if !(acc < inst.condOperand) {
-				continue
-			}
-		case ">":
-			if !(acc > inst.condOperand) {
-				continue
-			}
+		if !conditionMatches(acc, inst) {
+			continue
 		}
+
+		log.Println(inst.String())
+		left, right := inst.operand, acc
 		if inst.accFirst {
-			if inst.operation == "+" {
-				log.Printf("%d + %d = %d", acc, inst.operand, acc+inst.operand)
-				acc += inst.operand
-			} else {
-				log.Printf("%d - %d = %d", acc, inst.operand, acc-inst.operand)
-				acc -= inst.operand
-			}
-		} else {
-			if inst.operation == "+" {
-				log.Printf("%d + %d = %d", inst.operand, acc, inst.operand+acc)
-				acc = inst.operand + acc
-			} else {
-				log.Printf("%d - %d = %d", inst.operand, acc, inst.operand-acc)
-				acc = inst.operand - acc
-			}
+			left, right = right, left
+		}
+
+		switch inst.operation {
+		case "+":
+			log.Printf("%d + %d = %d", left, right, left+right)
+			acc = left + right
+		case "-":
+			log.Printf("%d - %d = %d", left, right, left-right)
+			acc = left - right
 		}
 	}
 

@@ -15,6 +15,7 @@ import (
 	day8 "github.com/Nooby/AoC26/day08"
 	day9 "github.com/Nooby/AoC26/day09"
 	day10 "github.com/Nooby/AoC26/day10"
+	day11 "github.com/Nooby/AoC26/day11"
 	"github.com/Nooby/AoC26/types"
 )
 
@@ -29,6 +30,7 @@ var solvers = map[int]types.Solver{
 	8:  day8.Solve,
 	9:  day9.Solve,
 	10: day10.Solve,
+	11: day11.Solve,
 }
 
 func main() {

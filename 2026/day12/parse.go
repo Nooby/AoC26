@@ -25,9 +25,7 @@ func ParseRooms(r io.Reader) (map[byte]Room, error) {
 
 func ParseRoom(s *bufio.Scanner) (Room, error) {
 	room := Room{}
-	if _, err := fmt.Sscanf(s.Text(), "Room \"%c\":", &room.name); err != nil {
-		return room, fmt.Errorf("invalid room header %q: %w", s.Text(), err)
-	}
+	_, _ = fmt.Sscanf(s.Text(), "Room \"%c\":", &room.name)
 	log.Printf("Parsing room %v", string(room.name))
 	s.Scan() // skip the empty line
 
@@ -40,8 +38,8 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 	}
 
 	size := len(room.template)
+
 	graph := make(roomGraph, size*size)
-	var portals []boundary
 	previous := ""
 	y := 0
 	for s.Scan() {
@@ -55,6 +53,7 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 			if line[x] != byte(Path) {
 				continue
 			}
+
 			node := y*size + x
 			if x > 0 && line[x-1] == byte(Path) {
 				graph.addGraphEdge(node, node-1, 1)
@@ -62,23 +61,18 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 			if y > 0 && previous[x] == byte(Path) {
 				graph.addGraphEdge(node, node-size, 1)
 			}
-			if x == 0 {
-				portals = append(portals, boundary{portal{left, int64(y)}, node})
-			}
-			if x == size-1 {
-				portals = append(portals, boundary{portal{right, int64(y)}, node})
-			}
-			if y == 0 {
-				portals = append(portals, boundary{portal{top, int64(x)}, node})
-			}
-			if y == size-1 {
-				portals = append(portals, boundary{portal{bottom, int64(x)}, node})
-			}
 		}
 		previous = line
 		y++
 	}
 
-	room.base = summarizeGraph(graph, portals)
+	mid := size / 2
+	doors := [sideCount]int{mid * size, mid*size + size - 1, mid, (size-1)*size + mid}
+	for from, door := range doors {
+		dist := graph.graphDistances(door)
+		for to, other := range doors {
+			room.base[from][to] = dist[other]
+		}
+	}
 	return room, nil
 }

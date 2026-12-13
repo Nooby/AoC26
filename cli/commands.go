@@ -16,6 +16,16 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 	var verbose, timed bool
 	var inputFile, inputString string
 
+	allCmd := &cobra.Command{
+		Use:   "all",
+		Short: "Run every available part and report its runtime",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			log.SetOutput(io.Discard)
+			return AllRunner(solvers, cmd.OutOrStdout())
+		},
+	}
+
 	cmd := &cobra.Command{
 		Use:           "aoc [flags] <day>",
 		Short:         "Run an Advent of Code solution",
@@ -66,5 +76,6 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 	cmd.Flags().BoolVarP(&timed, "timed", "t", false, "time each part of the solution")
 	cmd.Flags().StringVarP(&inputFile, "file", "f", "input.txt", "input file to use for the solution")
 	cmd.Flags().StringVarP(&inputString, "string", "s", "", "use this string as input instead of a file")
+	cmd.AddCommand(allCmd)
 	return cmd
 }

@@ -13,5 +13,5 @@ func TestDay11(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Failed to open reader: %v", err)
 	}
-	testutil.AssertSolver(t, Solve, bytes.NewReader(f), 3545, nil)
+	testutil.AssertSolver(t, Solve, bytes.NewReader(f), int64(3545), int64(40))
 }

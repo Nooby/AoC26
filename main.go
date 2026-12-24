@@ -6,10 +6,15 @@ import (
 
 	Y2026 "github.com/Nooby/AoC26/2026"
 	cli "github.com/Nooby/AoC26/cli"
+	"github.com/Nooby/AoC26/types"
 )
 
+var solvers = map[int]map[int]types.Solver{
+	2026: Y2026.Solvers,
+}
+
 func main() {
-	if err := cli.NewCommand(Y2026.Solvers).Execute(); err != nil {
+	if err := cli.NewCommand(solvers).Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}

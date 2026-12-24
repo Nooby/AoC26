@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"sort"
+	"text/tabwriter"
 	"time"
 
 	"github.com/Nooby/AoC26/types"
@@ -16,7 +17,7 @@ type partRuntime struct {
 	parts [2]string
 }
 
-func AllRunner(solvers map[int]types.Solver, output io.Writer) error {
+func AllRunner(solvers map[int]types.Solver, output io.Writer, year int) error {
 	days := make([]int, 0, len(solvers))
 	for day := range solvers {
 		days = append(days, day)
@@ -25,7 +26,7 @@ func AllRunner(solvers map[int]types.Solver, output io.Writer) error {
 
 	runtimes := make([]partRuntime, 0, len(days))
 	for _, day := range days {
-		inputPath := fmt.Sprintf("2026/day%02d/input.txt", day)
+		inputPath := fmt.Sprintf("%d/day%02d/input.txt", year, day)
 		input, err := os.ReadFile(inputPath)
 		if err != nil {
 			return fmt.Errorf("read %s: %w", inputPath, err)
@@ -46,15 +47,17 @@ func AllRunner(solvers map[int]types.Solver, output io.Writer) error {
 		}
 		runtimes = append(runtimes, runtime)
 	}
+	tw := tabwriter.NewWriter(output, 1, 4, 1, ' ', 0)
+	defer tw.Flush()
 
-	if _, err := fmt.Fprintln(output, "| Day | Part 1 | Part 2 |"); err != nil {
+	if _, err := fmt.Fprintln(tw, "|\tDay\t|\tPart 1\t|\tPart 2\t|"); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintln(output, "| --- | --- | --- |"); err != nil {
+	if _, err := fmt.Fprintln(tw, "|\t---\t|\t---\t|\t---\t|"); err != nil {
 		return err
 	}
 	for _, row := range runtimes {
-		if _, err := fmt.Fprintf(output, "| %02d | %s | %s |\n", row.day, row.parts[0], row.parts[1]); err != nil {
+		if _, err := fmt.Fprintf(tw, "|\t%02d\t|\t%s\t|\t%s\t|\n", row.day, row.parts[0], row.parts[1]); err != nil {
 			return err
 		}
 	}

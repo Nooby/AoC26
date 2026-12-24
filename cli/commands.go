@@ -5,24 +5,36 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"maps"
 	"os"
+	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/Nooby/AoC26/types"
 	"github.com/spf13/cobra"
 )
 
-func NewCommand(solvers map[int]types.Solver) *cobra.Command {
+func NewCommand(solvers map[int]map[int]types.Solver) *cobra.Command {
 	var verbose, timed bool
 	var inputFile, inputString string
 
 	allCmd := &cobra.Command{
-		Use:   "all",
+		Use:   "all <year>",
 		Short: "Run every available part and report its runtime",
-		Args:  cobra.NoArgs,
+		Args: func(cmd *cobra.Command, args []string) error {
+			if len(args) != 1 {
+				return fmt.Errorf("usage: aoc <year>")
+			}
+			return nil
+		},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			log.SetOutput(io.Discard)
-			return AllRunner(solvers, cmd.OutOrStdout())
+			year, err := strconv.Atoi(args[0])
+			if err != nil {
+				return fmt.Errorf("invalid year %q", args[0])
+			}
+			return AllRunner(solvers[year], cmd.OutOrStdout(), year)
 		},
 	}
 
@@ -33,15 +45,31 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 		SilenceUsage:  false,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) != 1 {
-				return fmt.Errorf("usage: go run . [-v] [-f input-file | -s input-string] <day>")
+				return fmt.Errorf("usage: aoc [-v] [-f input-file | -s input-string] <day>")
 			}
 			return nil
 		},
 		RunE: func(cmd *cobra.Command, args []string) error {
-			day, err := strconv.Atoi(args[0])
-			if err != nil {
-				return fmt.Errorf("invalid day %q", args[0])
+			var day, year int
+			var err error
+			before, after, found := strings.Cut(args[0], ".")
+			if found {
+				year, err = strconv.Atoi(before)
+				if err != nil {
+					return fmt.Errorf("invalid year %q", args[0])
+				}
+				day, err = strconv.Atoi(after)
+				if err != nil {
+					return fmt.Errorf("invalid day %q", args[0])
+				}
+			} else {
+				year = slices.Max(slices.Collect(maps.Keys(solvers)))
+				day, err = strconv.Atoi(before)
+				if err != nil {
+					return fmt.Errorf("invalid day %q", args[0])
+				}
 			}
+
 			if cmd.Flags().Changed("file") && cmd.Flags().Changed("string") {
 				return fmt.Errorf("use either -f or -s, not both")
 			}
@@ -53,7 +81,7 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 			if inputString != "" {
 				inputReader = bytes.NewReader([]byte(inputString))
 			} else {
-				inputPath := fmt.Sprintf("2026/day%02d/%s", day, inputFile)
+				inputPath := fmt.Sprintf("%d/day%02d/%s", year, day, inputFile)
 				input, err := os.ReadFile(inputPath)
 				if err != nil {
 					return fmt.Errorf("read %s: %w", inputPath, err)
@@ -61,14 +89,14 @@ func NewCommand(solvers map[int]types.Solver) *cobra.Command {
 				inputReader = bytes.NewReader(input)
 			}
 
-			solver, ok := solvers[day]
+			solver, ok := solvers[year][day]
 			if !ok {
 				return fmt.Errorf("no solver for day %d", day)
 			}
 			if timed {
-				return TimedRunner(solver, inputReader)
+				return TimedRunner(solver, inputReader, day, year)
 			}
-			return UntimedRunner(solver, inputReader)
+			return UntimedRunner(solver, inputReader, day, year)
 		},
 	}
 

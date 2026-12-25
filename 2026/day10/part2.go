@@ -73,7 +73,6 @@ func (a Area) MinimumBroadcastInstructions() ([]Direction, error) {
 		if records[current.state].steps != current.steps {
 			continue
 		}
-
 		if current.estimate == current.steps {
 			path := make([]Direction, current.steps)
 			for i := len(path) - 1; i >= 0; i-- {
@@ -83,7 +82,7 @@ func (a Area) MinimumBroadcastInstructions() ([]Direction, error) {
 			}
 			return path, nil
 		}
-		for _, direction := range []Direction{Up, Down, Left, Right} {
+		for _, direction := range moveDirections {
 			next := current.state
 			for i := range a.Robot {
 				if position, ok := a.CanMove(current.state[i], direction); ok {
@@ -103,8 +102,7 @@ func (a Area) MinimumBroadcastInstructions() ([]Direction, error) {
 
 func (a Area) shelterDistances() map[types.Coord]int {
 	distances := make(map[types.Coord]int)
-	var queue []types.Coord
-	queue = append(queue, a.Shelter...)
+	queue := append([]types.Coord(nil), a.Shelter...)
 	for _, shelter := range a.Shelter {
 		distances[shelter] = 0
 	}

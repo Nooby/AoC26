@@ -4,79 +4,46 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/Nooby/AoC26/grid"
 	"github.com/Nooby/AoC26/types"
 )
 
 type Area struct {
-	Map     [][]Tile // Map[y][x]
+	Map     grid.Grid[Tile] // Map[y][x]
 	Robot   []types.Coord
 	Shelter []types.Coord
 }
 
 func NewArea() Area {
 	return Area{
-		Map:   make([][]Tile, 0),
+		Map:   make(grid.Grid[Tile], 0),
 		Robot: make([]types.Coord, 0),
 	}
 }
 
-type Direction uint8
+type Direction = grid.Direction
 
 const (
-	Up Direction = iota
-	Down
-	Left
-	Right
+	Up    = grid.North
+	Down  = grid.South
+	Left  = grid.West
+	Right = grid.East
 )
 
-func (d Direction) String() string {
-	m := map[Direction]string{
-		Up:    "↑",
-		Down:  "↓",
-		Left:  "←",
-		Right: "→",
-	}
-	return m[d]
-}
+var moveDirections = [...]Direction{Up, Down, Left, Right}
 
 func (a Area) isOpen(position types.Coord) bool {
-	x, y := position[0], position[1]
-	return y >= 0 && y < len(a.Map) &&
-		x >= 0 && x < len(a.Map[y]) &&
-		a.Map[y][x] != Crystals
+	return a.Map.InBoundsCoord(position) && a.Map.GetCoord(position) != Crystals
 }
 
 func (a Area) CanMove(p types.Coord, dir Direction) (types.Coord, bool) {
-	x, y := p[0], p[1]
-	switch dir {
-	case Up:
-		c := types.Coord{x, y - 1}
-		if a.isOpen(c) {
-			return c, true
-		}
-	case Down:
-		c := types.Coord{x, y + 1}
-		if a.isOpen(c) {
-			return c, true
-		}
-	case Left:
-		c := types.Coord{x - 1, y}
-		if a.isOpen(c) {
-			return c, true
-		}
-	case Right:
-		c := types.Coord{x + 1, y}
-		if a.isOpen(c) {
-			return c, true
-		}
-	}
-
-	return p, false
+	next := p.Add(dir.Delta())
+	return next, a.isOpen(next)
 }
 
 func (a Area) PossibleMoves(p types.Coord) map[Direction]types.Coord {
 	res := make(map[Direction]types.Coord)
-	for _, dir := range []Direction{Up, Down, Left, Right} {
+	for _, dir := range moveDirections {
 		result, ok := a.CanMove(p, dir)
 		if ok {
 			res[dir] = result
@@ -84,24 +51,10 @@ func (a Area) PossibleMoves(p types.Coord) map[Direction]types.Coord {
 	}
 	return res
 }
-
-func (a Area) render(write func(*strings.Builder, Tile)) string {
-	var out strings.Builder
-	for y, row := range a.Map {
-		if y > 0 {
-			out.WriteByte('\n')
-		}
-		for _, tile := range row {
-			write(&out, tile)
-		}
-	}
-	return out.String()
-}
-
 func (a Area) String() string {
-	out := a.render(func(b *strings.Builder, t Tile) { b.WriteString(t.String()) })
+	out := a.Map.String()
 	for _, robot := range a.Robot {
-		out += fmt.Sprintf("\nRobot at (%d, %d)", robot[0], robot[1])
+		out += fmt.Sprintf("\nRobot at (%s)", robot)
 	}
 
 	return out
@@ -148,7 +101,7 @@ func (a Area) PrintPath(arrows map[types.Coord]rune) string {
 			out.WriteByte('\n')
 		}
 		for x, tile := range row {
-			if dir, ok := arrows[types.Coord{x, y}]; ok && tile != Robot && tile != Shelter {
+			if dir, ok := arrows[types.NewCoord(x, y)]; ok && tile != Robot && tile != Shelter {
 				out.WriteRune(dir)
 				continue
 			}
@@ -159,5 +112,5 @@ func (a Area) PrintPath(arrows map[types.Coord]rune) string {
 }
 
 func (a Area) Bytes() string {
-	return a.render(func(b *strings.Builder, t Tile) { b.WriteByte(byte(t)) })
+	return a.Map.Render(func(t Tile) string { return fmt.Sprint(byte(t)) })
 }

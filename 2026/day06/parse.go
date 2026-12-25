@@ -8,7 +8,7 @@ import (
 )
 
 func ParseGraph(r io.Reader) (map[int][]int, error) {
-	grid := make(map[int][]int)
+	graph := make(map[int][]int)
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -22,10 +22,10 @@ func ParseGraph(r io.Reader) (map[int][]int, error) {
 		for _, neighbor := range neighbors {
 			neighborNode, _ := strconv.Atoi(neighbor)
 
-			grid[node] = append(grid[node], neighborNode)
-			grid[neighborNode] = append(grid[neighborNode], node)
+			graph[node] = append(graph[node], neighborNode)
+			graph[neighborNode] = append(graph[neighborNode], node)
 		}
 	}
 
-	return grid, nil
+	return graph, nil
 }

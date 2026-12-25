@@ -9,7 +9,7 @@ import (
 )
 
 // AssertSolver runs both parts of a solver and checks their results.
-func AssertSolver(t *testing.T, solve types.Solver, input io.ReadSeeker, expectedPart1, expectedPart2 any) {
+func AssertSolver(t *testing.T, solve types.Solution, input io.ReadSeeker, expectedPart1, expectedPart2 any) {
 	t.Helper()
 
 	part1, part2, err := solve(input)

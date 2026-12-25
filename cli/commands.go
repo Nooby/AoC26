@@ -15,7 +15,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func NewCommand(solvers map[int]map[int]types.Solver) *cobra.Command {
+func NewCommand(solvers map[int]map[int]types.Solution) *cobra.Command {
 	var verbose, timed bool
 	var inputFile, inputString string
 

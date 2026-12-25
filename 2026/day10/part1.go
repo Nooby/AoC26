@@ -16,18 +16,13 @@ func (a Area) BFS(start types.Coord, goal Tile) (path []Direction, found bool) {
 	seen := make(map[types.Coord]bool)
 	seen[start] = true
 
-	queue := []BFSNode{
-		{start, path},
-	}
-
+	queue := []BFSNode{{start, path}}
 	for len(queue) > 0 {
 		current := queue[0]
 		queue = queue[1:]
-
-		if a.Map[current.Coord[1]][current.Coord[0]] == goal {
+		if a.Map[current.Coord.Y()][current.Coord.X()] == goal {
 			return current.Path, true
 		}
-
 		for dir, coord := range a.PossibleMoves(current.Coord) {
 			if seen[coord] {
 				continue
@@ -38,7 +33,6 @@ func (a Area) BFS(start types.Coord, goal Tile) (path []Direction, found bool) {
 			queue = append(queue, BFSNode{coord, newPath})
 		}
 	}
-
 	return nil, false
 }
 

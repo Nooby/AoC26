@@ -3,11 +3,13 @@ package day12
 import (
 	"fmt"
 	"log"
+
+	"github.com/Nooby/AoC26/grid"
 )
 
 const sideCount = 4
 
-func summarizeTemplate(template [][]byte, children map[byte]roomSummary, size int) (roomSummary, error) {
+func summarizeTemplate(template grid.Grid[byte], children map[byte]roomSummary, size int) (roomSummary, error) {
 	var result roomSummary
 
 	graph := make(roomGraph, sideCount*size*size)

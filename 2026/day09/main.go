@@ -3,8 +3,8 @@ package day9
 import (
 	"io"
 	"log"
-	"strings"
 
+	"github.com/Nooby/AoC26/grid"
 	"github.com/Nooby/AoC26/types"
 )
 
@@ -44,21 +44,7 @@ func (t Tile) String() string {
 	}
 }
 
-type Board [][]Tile
-
-func (b Board) String() string {
-	var out strings.Builder
-	for rowIndex, row := range b {
-		if rowIndex > 0 {
-			out.WriteByte('\n')
-		}
-		for _, tile := range row {
-			out.WriteString(tile.String())
-		}
-	}
-
-	return out.String()
-}
+type Board = grid.Grid[Tile]
 
 func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 
@@ -68,10 +54,10 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 			log.Printf("parsing input: %v", err)
 			return nil
 		}
-		log.Println(board.String())
-		log.Println("----------------------------------------")
+		log.Println(board)
+		log.Print("----------------------------------------\n\n")
 		RepairBoard(board)
-		log.Println("\n" + board.String())
+		log.Println(board)
 		log.Println("----------------------------------------")
 		return TotalCosts(board)
 	}
@@ -92,8 +78,8 @@ func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
 			log.Printf("solving part 2: %v", err)
 			return 0
 		}
-		log.Println("----------------------------------------")
-		log.Println("\n" + board.String())
+		log.Print("----------------------------------------\n\n")
+		log.Println(board)
 		log.Println("----------------------------------------")
 		return TotalCosts(board)
 	}

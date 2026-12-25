@@ -3,6 +3,8 @@ package day12
 import (
 	"fmt"
 	"strings"
+
+	"github.com/Nooby/AoC26/grid"
 )
 
 type Tile byte
@@ -14,7 +16,7 @@ const (
 
 type Room struct {
 	name     byte
-	template [][]byte
+	template grid.Grid[byte]
 	base     roomSummary
 }
 

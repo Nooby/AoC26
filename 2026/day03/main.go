@@ -6,17 +6,20 @@ import (
 	"log"
 	"strings"
 
+	"github.com/Nooby/AoC26/grid"
 	"github.com/Nooby/AoC26/types"
 )
 
-func ParseInput(r io.Reader) ([][]bool, error) {
+type area = grid.Grid[bool]
+
+func ParseInput(r io.Reader) (area, error) {
 	data, err := io.ReadAll(r)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read input: %w", err)
 	}
 
 	input := string(data)
-	var grid [][]bool
+	var a area
 	width := -1
 	for l, line := range strings.Split(input, "\n") {
 		line = strings.TrimSpace(line)
@@ -41,31 +44,33 @@ func ParseInput(r io.Reader) ([][]bool, error) {
 				return nil, fmt.Errorf("invalid character at %d:%d: %c", l, col, cell)
 			}
 		}
-		grid = append(grid, row)
+		a = append(a, row)
 	}
 
-	if len(grid) == 0 {
+	if len(a) == 0 {
 		return nil, fmt.Errorf("grid is empty")
 	}
 
-	log.Printf("Parsed grid: %dx%d", width, len(grid))
-	return grid, nil
+	log.Printf("Parsed grid: %dx%d", width, len(a))
+	return a, nil
 }
 
-func CountGridAlignedSquares(grid [][]bool) int {
-	if len(grid) == 0 || len(grid[0]) == 0 {
+func CountGridAlignedSquares(grid area) int {
+	if len(grid) == 0 {
 		log.Printf("Grid is empty, returning 0")
 		return 0
 	}
 	count := 0
-	width := len(grid[0])
-	for row := range grid {
-		for cell := range grid[row] {
-			if grid[row][cell] {
-				m := min(width-row, width-cell)
+	for y, row := range grid {
+		for x := range row {
+			if grid.Get(x, y) {
+				m := min(len(row)-x, len(grid)-y)
 				for i := 1; i < m; i++ {
-					if grid[row+i][cell+i] && grid[row][cell+i] && grid[row+i][cell] {
-						log.Printf("Found tree at %d:%d to %d:%d", row, cell, row+i, cell+i)
+					right := x + i
+					bottom := y + i
+
+					if grid.Get(right, y) && grid.Get(x, bottom) && grid.Get(right, bottom) {
+						log.Printf("Found tree at %d:%d to %d:%d", x, y, right, bottom)
 						count++
 					}
 				}
@@ -76,22 +81,17 @@ func CountGridAlignedSquares(grid [][]bool) int {
 	return count
 }
 
-func CountRotatedSquares(grid [][]bool) int {
-	gridSize := len(grid)
+func CountRotatedSquares(grid area) int {
 	if len(grid) == 0 || len(grid[0]) == 0 {
 		log.Printf("Grid is empty, returning 0")
 		return 0
 	}
 
-	inBounds := func(row, col int) bool {
-		return row >= 0 && row < gridSize && col >= 0 && col < gridSize
-	}
-
 	var trees []types.Coord
-	for row := range grid {
-		for coll := range grid[row] {
-			if grid[row][coll] {
-				trees = append(trees, types.Coord{row, coll})
+	for y, row := range grid {
+		for x := range row {
+			if grid.Get(x, y) {
+				trees = append(trees, types.NewCoord(x, y))
 			}
 		}
 	}
@@ -101,22 +101,24 @@ func CountRotatedSquares(grid [][]bool) int {
 		for j := i + 1; j < len(trees); j++ {
 			tB := trees[j]
 
-			dr := tB[0] - tA[0]
-			dc := tB[1] - tA[1]
+			dx := tB.X() - tA.X()
+			dy := tB.Y() - tA.Y()
 
-			if (dr-dc)%2 != 0 {
+			if (dx-dy)%2 != 0 {
 				continue
 			}
 
 			// Calculate the other two corners of the square
-			bRow := (tA[0] + tB[0] - dc) / 2
-			bCol := (tA[1] + tB[1] + dr) / 2
-			cRow := (tA[0] + tB[0] + dc) / 2
-			cCol := (tA[1] + tB[1] - dr) / 2
+			bX := (tA.X() + tB.X() - dy) / 2
+			bY := (tA.Y() + tB.Y() + dx) / 2
+			cX := (tA.X() + tB.X() + dy) / 2
+			cY := (tA.Y() + tB.Y() - dx) / 2
+			b := types.NewCoord(bX, bY)
+			c := types.NewCoord(cX, cY)
 
-			if inBounds(bRow, bCol) && inBounds(cRow, cCol) {
-				if grid[bRow][bCol] && grid[cRow][cCol] {
-					log.Printf("Found tree at %d:%d to %d:%d", tA[0], tA[1], tB[0], tB[1])
+			if grid.InBoundsCoord(b) && grid.InBoundsCoord(c) {
+				if grid.GetCoord(b) && grid.GetCoord(c) {
+					log.Printf("Found tree at %d:%d to %d:%d", tA.X(), tA.Y(), tB.X(), tB.Y())
 					count++
 				}
 			}

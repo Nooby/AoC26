@@ -53,10 +53,7 @@ func OrientGrid(
 	anchorID := anchorIDs[0]
 	for _, orientation := range orientations {
 		rotatedAnchor := orientation.mapCoord(coordinates[anchorID])
-		translation := types.Coord{
-			targets[anchorID][0] - rotatedAnchor[0],
-			targets[anchorID][1] - rotatedAnchor[1],
-		}
+		translation := targets[anchorID].Sub(rotatedAnchor)
 
 		matches := true
 		for id, target := range targets {
@@ -66,10 +63,7 @@ func OrientGrid(
 			}
 
 			rotated := orientation.mapCoord(source)
-			actual := types.Coord{
-				rotated[0] + translation[0],
-				rotated[1] + translation[1],
-			}
+			actual := rotated.Add(translation)
 			if actual != target {
 				matches = false
 				break
@@ -80,10 +74,7 @@ func OrientGrid(
 			result := make(map[int]types.Coord, len(coordinates))
 			for id, source := range coordinates {
 				rotated := orientation.mapCoord(source)
-				result[id] = types.Coord{
-					rotated[0] + translation[0],
-					rotated[1] + translation[1],
-				}
+				result[id] = rotated.Add(translation)
 			}
 			return result, orientation.name, nil
 		}

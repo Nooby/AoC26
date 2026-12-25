@@ -8,9 +8,9 @@ import (
 	"github.com/Nooby/AoC26/types"
 )
 
-type Runner func(types.Solver, io.ReadSeeker, int, int) error
+type Runner func(types.Solution, io.ReadSeeker, int, int) error
 
-func UntimedRunner(dayFunc types.Solver, inputReader io.ReadSeeker, day, year int) error {
+func UntimedRunner(dayFunc types.Solution, inputReader io.ReadSeeker, day, year int) error {
 	fmt.Printf("Running %d Day %02d:\n", year, day)
 	part1, part2, err := dayFunc(inputReader)
 	if err != nil {
@@ -26,7 +26,7 @@ func UntimedRunner(dayFunc types.Solver, inputReader io.ReadSeeker, day, year in
 	return nil
 }
 
-func TimedRunner(dayFunc types.Solver, inputReader io.ReadSeeker, day, year int) error {
+func TimedRunner(dayFunc types.Solution, inputReader io.ReadSeeker, day, year int) error {
 	fmt.Printf("Running %d Day %02d:\n", year, day)
 	timeInit := time.Now()
 	part1, part2, err := dayFunc(inputReader)

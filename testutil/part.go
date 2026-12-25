@@ -10,7 +10,7 @@ import (
 )
 
 // AssertPart runs a specific part of a solver and checks its result.
-func AssertPart(t *testing.T, solve types.Solver, input io.ReadSeeker, part int, expected any) {
+func AssertPart(t *testing.T, solve types.Solution, input io.ReadSeeker, part int, expected any) {
 	t.Helper()
 
 	var sot types.Part

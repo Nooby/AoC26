@@ -2,83 +2,53 @@ package day9
 
 import (
 	"log"
+
+	"github.com/Nooby/AoC26/grid"
+	"github.com/Nooby/AoC26/types"
 )
 
-const (
-	north uint8 = iota
-	east
-	south
-	west
-)
-
-var directions = []uint8{north, east, south, west}
-
-func connects(tile Tile, dir uint8) bool {
+func connects(tile Tile, dir grid.Direction) bool {
 	switch tile {
 	case NorthSouth:
-		return dir == north || dir == south
+		return dir == grid.North || dir == grid.South
 	case EastWest:
-		return dir == east || dir == west
+		return dir == grid.East || dir == grid.West
 	case NorthEast:
-		return dir == north || dir == east
+		return dir == grid.North || dir == grid.East
 	case NorthWest:
-		return dir == north || dir == west
+		return dir == grid.North || dir == grid.West
 	case SouthEast:
-		return dir == south || dir == east
+		return dir == grid.South || dir == grid.East
 	case SouthWest:
-		return dir == south || dir == west
+		return dir == grid.South || dir == grid.West
 	default: // Damaged or obstruction
 		return false
 	}
 }
 
-func opposite(dir uint8) uint8 {
-	switch dir {
-	case north:
-		return south
-	case east:
-		return west
-	case south:
-		return north
-	default: // west
-		return east
-	}
-}
-
-func adjacentPosition(x, y int, dir uint8) (int, int) {
-	switch dir {
-	case north:
-		y--
-	case east:
-		x++
-	case south:
-		y++
-	case west:
-		x--
-	}
-	return x, y
+func adjacentPosition(x, y int, dir grid.Direction) (int, int) {
+	next := types.Coord{x, y}.Add(dir.Delta())
+	return next.X(), next.Y()
 }
 
 func inferTile(board Board, x, y int) Tile {
-	size := len(board)
-
 	var required, forbidden [4]bool
-	for _, dir := range directions {
+	for _, dir := range grid.CardinalDirections {
 		nx, ny := adjacentPosition(x, y, dir)
 
-		if nx < 0 || ny < 0 || nx >= size || ny >= size {
+		if !board.InBounds(nx, ny) {
 			forbidden[dir] = true
 			continue
 		}
 
-		adjacentTile := board[ny][nx]
+		adjacentTile := board.Get(nx, ny)
 		switch adjacentTile {
 		case Damaged:
 			// Do nothing, we can't infer anything from a damaged tile
 		case Obstruction:
 			forbidden[dir] = true
 		default:
-			if connects(adjacentTile, opposite(dir)) {
+			if connects(adjacentTile, dir.Opposite()) {
 				required[dir] = true
 			} else {
 				forbidden[dir] = true
@@ -89,7 +59,7 @@ func inferTile(board Board, x, y int) Tile {
 	var matchingCandidates []Tile
 	for _, candidate := range candidates {
 		valid := true
-		for _, dir := range directions {
+		for _, dir := range grid.CardinalDirections {
 			if required[dir] && !connects(candidate, dir) {
 				valid = false
 				break
@@ -114,14 +84,14 @@ func RepairBoard(board Board) {
 	repairCount := 1
 	for repairCount > 0 {
 		repairCount = 0
-		for row := range board {
-			for col := range board[row] {
-				if board[row][col] != Damaged {
+		for y, row := range board {
+			for x := range row {
+				if board.Get(x, y) != Damaged {
 					continue
 				}
 
-				board[row][col] = inferTile(board, col, row)
-				if board[row][col] != Damaged {
+				board.Set(x, y, inferTile(board, x, y))
+				if board.Get(x, y) != Damaged {
 					repairCount++
 				}
 			}

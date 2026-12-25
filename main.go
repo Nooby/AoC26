@@ -9,7 +9,7 @@ import (
 	"github.com/Nooby/AoC26/types"
 )
 
-var solvers = map[int]map[int]types.Solver{
+var solvers = map[int]map[int]types.Solution{
 	2026: Y2026.Solvers,
 }
 

@@ -17,7 +17,7 @@ type partRuntime struct {
 	parts [2]string
 }
 
-func AllRunner(solvers map[int]types.Solver, output io.Writer, year int) error {
+func AllRunner(solvers map[int]types.Solution, output io.Writer, year int) error {
 	days := make([]int, 0, len(solvers))
 	for day := range solvers {
 		days = append(days, day)

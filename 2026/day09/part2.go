@@ -2,6 +2,8 @@ package day9
 
 import (
 	"fmt"
+
+	"github.com/Nooby/AoC26/grid"
 )
 
 var pipeTiles = [...]Tile{NorthSouth, EastWest, NorthEast, NorthWest, SouthEast, SouthWest}
@@ -122,7 +124,7 @@ func removeBlockedCandidates(domains []uint8, size int) bool {
 				continue
 			}
 
-			for _, dir := range directions {
+			for _, dir := range grid.CardinalDirections {
 				nx, ny := adjacentPosition(x, y, dir)
 				blocked := nx < 0 || ny < 0 || nx >= size || ny >= size ||
 					domains[ny*size+nx] == 0
@@ -148,7 +150,7 @@ func propagateNeighbors(domains []uint8, size int) (changed, valid bool) {
 		}
 
 		x, y := index%size, index/size
-		for _, dir := range []uint8{east, south} {
+		for _, dir := range []grid.Direction{grid.East, grid.South} {
 			nx, ny := adjacentPosition(x, y, dir)
 			if nx >= size || ny >= size {
 				continue
@@ -162,7 +164,7 @@ func propagateNeighbors(domains []uint8, size int) (changed, valid bool) {
 			before, neighborBefore := domains[index], domains[neighbor]
 			domains[index] = supportedDomain(before, neighborBefore, dir)
 			domains[neighbor] = supportedDomain(
-				neighborBefore, domains[index], opposite(dir),
+				neighborBefore, domains[index], dir.Opposite(),
 			)
 			if domains[index] == 0 || domains[neighbor] == 0 {
 				return changed, false
@@ -175,7 +177,7 @@ func propagateNeighbors(domains []uint8, size int) (changed, valid bool) {
 	return changed, true
 }
 
-func supportedDomain(domain, neighborDomain uint8, dir uint8) uint8 {
+func supportedDomain(domain, neighborDomain uint8, dir grid.Direction) uint8 {
 	var supported uint8
 	for candidate, tile := range pipeTiles {
 		bit := uint8(1 << candidate)
@@ -185,7 +187,7 @@ func supportedDomain(domain, neighborDomain uint8, dir uint8) uint8 {
 		connection := connects(tile, dir)
 		for neighborCandidate, neighbor := range pipeTiles {
 			if neighborDomain&(1<<neighborCandidate) != 0 &&
-				connects(neighbor, opposite(dir)) == connection {
+				connects(neighbor, dir.Opposite()) == connection {
 				supported |= bit
 				break
 			}
@@ -207,7 +209,7 @@ func hasPrematureLoop(domains []uint8, size, openCells int) bool {
 			index := component[position]
 			x, y := index%size, index/size
 			degree := 0
-			for _, dir := range directions {
+			for _, dir := range grid.CardinalDirections {
 				nx, ny := adjacentPosition(x, y, dir)
 				if nx < 0 || ny < 0 || nx >= size || ny >= size {
 					continue
@@ -215,7 +217,7 @@ func hasPrematureLoop(domains []uint8, size, openCells int) bool {
 				neighbor := ny*size + nx
 				if domains[neighbor] == 0 ||
 					!allCandidatesConnect(domains[index], dir) ||
-					!allCandidatesConnect(domains[neighbor], opposite(dir)) {
+					!allCandidatesConnect(domains[neighbor], dir.Opposite()) {
 					continue
 				}
 				degree++
@@ -235,7 +237,7 @@ func hasPrematureLoop(domains []uint8, size, openCells int) bool {
 	return false
 }
 
-func allCandidatesConnect(domain uint8, dir uint8) bool {
+func allCandidatesConnect(domain uint8, dir grid.Direction) bool {
 	for candidate, tile := range pipeTiles {
 		if domain&(1<<candidate) != 0 && !connects(tile, dir) {
 			return false

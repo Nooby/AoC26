@@ -5,8 +5,6 @@ import (
 	"io"
 	"strconv"
 	"strings"
-
-	"github.com/Nooby/AoC26/types"
 )
 
 type instruction struct {
@@ -95,7 +93,7 @@ func Parse(r io.ReadSeeker) ([]instruction, error) {
 	return program, nil
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	program, _ := Parse(r)
 	p1 := func() any {
 		return Part1(2026, program)

@@ -3,8 +3,6 @@ package day5
 import (
 	"io"
 	"log"
-
-	"github.com/Nooby/AoC26/types"
 )
 
 type Button func(int) int
@@ -65,7 +63,7 @@ func Part2(buttons []Button) int {
 	return sum
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	buttons, err := parseButtons(r)
 	if err != nil {
 		return nil, nil, err

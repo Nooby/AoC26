@@ -39,7 +39,7 @@ func ParseAreas(r io.ReadSeeker) []Area {
 	return res
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	areas := ParseAreas(r)
 	p1 := func() any {
 		return Part1(areas)

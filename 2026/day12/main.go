@@ -3,11 +3,9 @@ package day12
 import (
 	"io"
 	"log"
-
-	"github.com/Nooby/AoC26/types"
 )
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	rooms, err := ParseRooms(r)
 	for _, room := range rooms {
 		log.Printf("%s", room)

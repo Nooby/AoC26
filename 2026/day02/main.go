@@ -4,8 +4,6 @@ import (
 	"bufio"
 	"io"
 	"log"
-
-	"github.com/Nooby/AoC26/types"
 )
 
 var positions = map[rune]int{
@@ -90,7 +88,7 @@ func part2(r io.Reader) int {
 	return total
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	p1 := func() any {
 		res := part1(r)
 		return res

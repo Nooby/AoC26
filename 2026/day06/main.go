@@ -7,7 +7,7 @@ import (
 	"github.com/Nooby/AoC26/types"
 )
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	graph, err := ParseGraph(r)
 	if err != nil {
 		return nil, nil, err

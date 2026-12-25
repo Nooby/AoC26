@@ -5,7 +5,6 @@ import (
 	"log"
 
 	"github.com/Nooby/AoC26/grid"
-	"github.com/Nooby/AoC26/types"
 )
 
 type Tile byte
@@ -46,8 +45,7 @@ func (t Tile) String() string {
 
 type Board = grid.Grid[Tile]
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
-
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	p1 := func() any {
 		board, err := Parse(r)
 		if err != nil {

@@ -5,8 +5,6 @@ import (
 	"io"
 	"log"
 	"strings"
-
-	"github.com/Nooby/AoC26/types"
 )
 
 func Parser(r io.ReadSeeker) (string, int, int) {
@@ -20,7 +18,7 @@ func Parser(r io.ReadSeeker) (string, int, int) {
 	return seed, start, length
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	seed, start, length := Parser(r)
 	log.Printf("Seed: %s, Start: %d, Length: %d", seed, start, length)
 	p1 := func() any {

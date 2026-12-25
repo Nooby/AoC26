@@ -128,7 +128,7 @@ func CountRotatedSquares(grid area) int {
 	return count / 2 // Each square is counted twice
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	grid, err := ParseInput(r)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to parse input: %w", err)

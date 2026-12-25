@@ -41,7 +41,7 @@ type Instruction struct {
 	Right string
 }
 
-func Solve(r io.ReadSeeker) (types.Part, types.Part, error) {
+func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	m, err := Parse(r)
 	if err != nil {
 		return nil, nil, err

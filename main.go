@@ -10,7 +10,7 @@ import (
 )
 
 var solvers = map[int]map[int]types.Solution{
-	2026: Y2026.Solvers,
+	2026: Y2026.Solutions,
 }
 
 func main() {

@@ -16,7 +16,7 @@ import (
 	"github.com/Nooby/AoC26/types"
 )
 
-var Solvers = map[int]types.Solution{
+var Solutions = map[int]types.Solution{
 	1:  day1.Solve,
 	2:  day2.Solve,
 	3:  day3.Solve,

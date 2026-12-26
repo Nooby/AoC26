@@ -5,11 +5,13 @@ import (
 	"fmt"
 	"os"
 
+	Y2025 "github.com/Nooby/AoC26/2025"
 	Y2026 "github.com/Nooby/AoC26/2026"
 	cli "github.com/Nooby/AoC26/cli"
 )
 
 var solvers = map[int]cli.Solutions{
+	2025: Y2025.Solutions,
 	2026: Y2026.Solutions,
 }
 

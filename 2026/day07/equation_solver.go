@@ -6,7 +6,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 type equation struct {

@@ -4,7 +4,7 @@ import (
 	"io"
 	"log"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 func Solve(r io.ReadSeeker) (func() any, func() any, error) {

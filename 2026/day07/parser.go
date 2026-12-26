@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 func Parse(r io.Reader) (map[string][]Instruction, error) {

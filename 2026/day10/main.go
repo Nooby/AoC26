@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"io"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 // ParseAreas stores each Area map in Map[y][x] order.

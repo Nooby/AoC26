@@ -2,8 +2,8 @@
 package Y2025
 
 import (
-	"github.com/Nooby/AoC26/2025/day01"
-	"github.com/Nooby/AoC26/cli"
+	"dipasquale.dev/AoC/2025/day01"
+	"dipasquale.dev/AoC/cli"
 )
 
 // Solutions is a map of day numbers to their corresponding solution functions.

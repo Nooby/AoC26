@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/Nooby/AoC26/cli"
+	"dipasquale.dev/AoC/cli"
 )
 
 // AssertPart runs a specific part of a solver and checks its result.

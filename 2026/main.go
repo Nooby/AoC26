@@ -2,19 +2,19 @@
 package Y2026
 
 import (
-	day1 "github.com/Nooby/AoC26/2026/day01"
-	day2 "github.com/Nooby/AoC26/2026/day02"
-	day3 "github.com/Nooby/AoC26/2026/day03"
-	day4 "github.com/Nooby/AoC26/2026/day04"
-	day5 "github.com/Nooby/AoC26/2026/day05"
-	day6 "github.com/Nooby/AoC26/2026/day06"
-	day7 "github.com/Nooby/AoC26/2026/day07"
-	day8 "github.com/Nooby/AoC26/2026/day08"
-	day9 "github.com/Nooby/AoC26/2026/day09"
-	day10 "github.com/Nooby/AoC26/2026/day10"
-	day11 "github.com/Nooby/AoC26/2026/day11"
-	day12 "github.com/Nooby/AoC26/2026/day12"
-	"github.com/Nooby/AoC26/cli"
+	day1 "dipasquale.dev/AoC/2026/day01"
+	day2 "dipasquale.dev/AoC/2026/day02"
+	day3 "dipasquale.dev/AoC/2026/day03"
+	day4 "dipasquale.dev/AoC/2026/day04"
+	day5 "dipasquale.dev/AoC/2026/day05"
+	day6 "dipasquale.dev/AoC/2026/day06"
+	day7 "dipasquale.dev/AoC/2026/day07"
+	day8 "dipasquale.dev/AoC/2026/day08"
+	day9 "dipasquale.dev/AoC/2026/day09"
+	day10 "dipasquale.dev/AoC/2026/day10"
+	day11 "dipasquale.dev/AoC/2026/day11"
+	day12 "dipasquale.dev/AoC/2026/day12"
+	"dipasquale.dev/AoC/cli"
 )
 
 // Solutions is a map of day numbers to their corresponding solution functions.

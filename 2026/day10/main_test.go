@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Nooby/AoC26/2026/day10"
-	"github.com/Nooby/AoC26/testutil"
+	"dipasquale.dev/AoC/2026/day10"
+	"dipasquale.dev/AoC/testutil"
 )
 
 func TestDay10(t *testing.T) {

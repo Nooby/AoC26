@@ -6,7 +6,7 @@ import (
 	"log"
 	"maps"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 const maxRobots = 12

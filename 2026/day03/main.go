@@ -7,7 +7,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 type area = grid.Grid[bool]

@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/Nooby/AoC26/cli"
+	"dipasquale.dev/AoC/cli"
 )
 
 // AssertSolver runs both parts of a solver and checks their results.

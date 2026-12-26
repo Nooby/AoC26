@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 var pipeTiles = [...]Tile{NorthSouth, EastWest, NorthEast, NorthWest, SouthEast, SouthWest}

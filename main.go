@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	Y2025 "github.com/Nooby/AoC26/2025"
-	Y2026 "github.com/Nooby/AoC26/2026"
-	cli "github.com/Nooby/AoC26/cli"
+	Y2025 "dipasquale.dev/AoC/2025"
+	Y2026 "dipasquale.dev/AoC/2026"
+	cli "dipasquale.dev/AoC/cli"
 )
 
 var solvers = map[int]cli.Solutions{

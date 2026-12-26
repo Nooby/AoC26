@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 const sideCount = 4

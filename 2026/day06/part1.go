@@ -4,7 +4,7 @@ import (
 	"log"
 	"math"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 func UntangleGrid(graph map[int][]int) (grid.Grid[int], map[int]grid.Coord) {

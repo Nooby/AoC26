@@ -4,7 +4,7 @@ import (
 	"log"
 	"slices"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 // Search computes the coordinates of the target based on the provided instructions.

@@ -1,11 +1,10 @@
-module github.com/Nooby/AoC26
+module dipasquale.dev/AoC
 
 go 1.26.5
 
 require github.com/spf13/cobra v1.10.2
 
 require (
-	github.com/domonda/go-pretty v1.0.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/spf13/pflag v1.0.9 // indirect
 )

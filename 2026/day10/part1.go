@@ -4,7 +4,7 @@ import (
 	"log"
 	"maps"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 type BFSNode struct {

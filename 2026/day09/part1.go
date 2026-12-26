@@ -3,7 +3,7 @@ package day9
 import (
 	"log"
 
-	"github.com/Nooby/AoC26/grid"
+	"dipasquale.dev/AoC/grid"
 )
 
 func connects(tile Tile, dir grid.Direction) bool {

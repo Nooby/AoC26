@@ -19,15 +19,18 @@ func part1(r io.Reader) int {
 	current := 0
 	total := 0
 	reader := bufio.NewReader(r)
+
 	for {
 		inst, _, err := reader.ReadRune()
 		if err != nil {
 			break
 		}
+
 		target, ok := positions[inst]
 		if !ok {
 			break
 		}
+
 		dist := (target - current + 6) % 6
 		if dist == 0 {
 			dist = 6
@@ -43,25 +46,30 @@ func part1(r io.Reader) int {
 
 func part2(r io.Reader) int {
 	var remaining [6]int
+
 	reader := bufio.NewReader(r)
 	instCount := 0
+
 	for {
 		inst, _, err := reader.ReadRune()
 		if err != nil {
 			break
 		}
+
 		target, ok := positions[inst]
 		if !ok {
 			break
 		}
+
 		remaining[target]++
 		instCount++
-		// log.Printf("Instruction: %c, Target: %d, Count: %d, Remaining: %v\n", inst, target, instCount, remaining)
 	}
+
 	log.Printf("Total Instructions: %d, Remaining: %v\n", instCount, remaining)
 
 	current := 0
 	total := 0
+
 	for step := 0; step < instCount; step++ {
 		bestIndex := -1
 		bestDistance := -1
@@ -70,19 +78,23 @@ func part2(r io.Reader) int {
 			if count == 0 {
 				continue
 			}
+
 			distance := (index - current + 6) % 6
 			if distance == 0 {
 				distance = 6
 			}
+
 			if distance > bestDistance {
 				bestDistance = distance
 				bestIndex = index
 			}
 		}
+
 		total += bestDistance
 		remaining[bestIndex]--
 		current = bestIndex
-		log.Printf("Step: %d, Current: %d, BestIndex: %d, BestDistance: %d, Total: %d, Remaining: %v\n", step+1, current, bestIndex, bestDistance, total, remaining)
+		log.Printf("Step: %d, Current: %d, BestIndex: %d, BestDistance: %d, Total: %d, Remaining: %v\n",
+			step+1, current, bestIndex, bestDistance, total, remaining)
 	}
 
 	return total
@@ -99,9 +111,11 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 			log.Printf("failed to reset reader: %s", err)
 			return 0
 		}
+
 		res := part2(r)
+
 		return res
 	}
-	return p1, p2, nil
 
+	return p1, p2, nil
 }

@@ -5,11 +5,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/cli"
 )
 
 // AssertSolver runs both parts of a solver and checks their results.
-func AssertSolver(t *testing.T, solve types.Solution, input io.ReadSeeker, expectedPart1, expectedPart2 any) {
+func AssertSolver(t *testing.T, solve cli.Solution, input io.ReadSeeker, expectedPart1, expectedPart2 any) {
 	t.Helper()
 
 	part1, part2, err := solve(input)
@@ -19,7 +19,7 @@ func AssertSolver(t *testing.T, solve types.Solution, input io.ReadSeeker, expec
 
 	for _, part := range []struct {
 		name     string
-		run      types.Part
+		run      cli.Part
 		expected any
 	}{
 		{"Part1", part1, expectedPart1},
@@ -28,6 +28,7 @@ func AssertSolver(t *testing.T, solve types.Solution, input io.ReadSeeker, expec
 		if part.expected == nil {
 			t.Skipf("Skipping %s test because expected value is nil", part.name)
 		}
+
 		t.Run(part.name, func(t *testing.T) {
 			actual := part.run()
 			if !reflect.DeepEqual(actual, part.expected) {

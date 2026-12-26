@@ -23,6 +23,7 @@ func Part1(init int64, program []instruction) int64 {
 		}
 
 		log.Println(inst.String())
+
 		left, right := inst.operand, acc
 		if inst.accFirst {
 			left, right = right, left

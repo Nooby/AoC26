@@ -9,7 +9,9 @@ import (
 
 func Parse(r io.ReadSeeker) (Board, error) {
 	scanner := bufio.NewScanner(r)
+
 	var board Board
+
 	width := -1
 
 	for lineNum := 1; scanner.Scan(); lineNum++ {
@@ -25,6 +27,7 @@ func Parse(r io.ReadSeeker) (Board, error) {
 		}
 
 		row := make([]Tile, width)
+
 		for col := range line {
 			tile := Tile(line[col])
 			switch tile {
@@ -41,5 +44,6 @@ func Parse(r io.ReadSeeker) (Board, error) {
 	if err := scanner.Err(); err != nil {
 		return nil, fmt.Errorf("reading input: %w", err)
 	}
+
 	return board, nil
 }

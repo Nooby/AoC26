@@ -5,19 +5,18 @@ import (
 	"strings"
 
 	"github.com/Nooby/AoC26/grid"
-	"github.com/Nooby/AoC26/types"
 )
 
 type Area struct {
 	Map     grid.Grid[Tile] // Map[y][x]
-	Robot   []types.Coord
-	Shelter []types.Coord
+	Robot   []grid.Coord
+	Shelter []grid.Coord
 }
 
 func NewArea() Area {
 	return Area{
 		Map:   make(grid.Grid[Tile], 0),
-		Robot: make([]types.Coord, 0),
+		Robot: make([]grid.Coord, 0),
 	}
 }
 
@@ -32,25 +31,24 @@ const (
 
 var moveDirections = [...]Direction{Up, Down, Left, Right}
 
-func (a Area) isOpen(position types.Coord) bool {
-	return a.Map.InBoundsCoord(position) && a.Map.GetCoord(position) != Crystals
-}
-
-func (a Area) CanMove(p types.Coord, dir Direction) (types.Coord, bool) {
+func (a Area) CanMove(p grid.Coord, dir Direction) (grid.Coord, bool) {
 	next := p.Add(dir.Delta())
 	return next, a.isOpen(next)
 }
 
-func (a Area) PossibleMoves(p types.Coord) map[Direction]types.Coord {
-	res := make(map[Direction]types.Coord)
+func (a Area) PossibleMoves(p grid.Coord) map[Direction]grid.Coord {
+	res := make(map[Direction]grid.Coord)
+
 	for _, dir := range moveDirections {
 		result, ok := a.CanMove(p, dir)
 		if ok {
 			res[dir] = result
 		}
 	}
+
 	return res
 }
+
 func (a Area) String() string {
 	out := a.Map.String()
 	for _, robot := range a.Robot {
@@ -71,46 +69,60 @@ func combineArrows(dir1, dir2 rune) rune {
 				return i
 			}
 		}
+
 		panic(fmt.Sprintf("invalid direction arrow %q", arrow))
 	}
+
 	return arrows[mask(dir1)|mask(dir2)]
 }
 
-func (a Area) PathToArrows(start types.Coord, path []Direction) map[types.Coord]rune {
-	arrows := make(map[types.Coord]rune)
+func (a Area) PathToArrows(start grid.Coord, path []Direction) map[grid.Coord]rune {
+	arrows := make(map[grid.Coord]rune)
+
 	pos := start
 	for _, dir := range path {
 		next, ok := a.PossibleMoves(pos)[dir]
 		if !ok {
 			continue
 		}
+
 		arrow := []rune(dir.String())[0]
 		if prev, exists := arrows[pos]; exists {
 			arrow = combineArrows(prev, arrow)
 		}
+
 		arrows[pos] = arrow
 		pos = next
 	}
+
 	return arrows
 }
 
-func (a Area) PrintPath(arrows map[types.Coord]rune) string {
+func (a Area) PrintPath(arrows map[grid.Coord]rune) string {
 	var out strings.Builder
+
 	for y, row := range a.Map {
 		if y > 0 {
 			out.WriteByte('\n')
 		}
+
 		for x, tile := range row {
-			if dir, ok := arrows[types.NewCoord(x, y)]; ok && tile != Robot && tile != Shelter {
+			if dir, ok := arrows[grid.NewCoord(x, y)]; ok && tile != Robot && tile != Shelter {
 				out.WriteRune(dir)
 				continue
 			}
+
 			out.WriteString(tile.String())
 		}
 	}
+
 	return out.String()
 }
 
 func (a Area) Bytes() string {
 	return a.Map.Render(func(t Tile) string { return fmt.Sprint(byte(t)) })
+}
+
+func (a Area) isOpen(position grid.Coord) bool {
+	return a.Map.InBoundsCoord(position) && a.Map.GetCoord(position) != Crystals
 }

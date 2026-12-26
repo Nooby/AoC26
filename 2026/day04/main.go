@@ -15,11 +15,13 @@ func Steps(barcode string) int {
 		}
 
 		matches := true
+
 		for i := range len(barcode) {
 			color := barcode[i]
 			if color == '?' {
 				continue
 			}
+
 			slot := i % k
 			if instructions[slot] == '?' {
 				instructions[slot] = color
@@ -34,6 +36,7 @@ func Steps(barcode string) int {
 			return k
 		}
 	}
+
 	return 0
 }
 
@@ -42,27 +45,32 @@ func Part1(barcodes []string) int {
 	for _, barcode := range barcodes {
 		total += Steps(barcode)
 	}
+
 	return total
 }
 
 func Part2(barcodes []string) int {
 	barcode := strings.Join(barcodes, "")
 	log.Printf("Combined barcode: %s", barcode)
+
 	return Steps(barcode)
 }
 
 func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	barcodes := make([]string, 0)
+
 	s := bufio.NewScanner(r)
 	for s.Scan() {
 		line := s.Text()
 		barcodes = append(barcodes, line)
 	}
+
 	p1 := func() any {
 		return Part1(barcodes)
 	}
 	p2 := func() any {
 		return Part2(barcodes)
 	}
+
 	return p1, p2, nil
 }

@@ -20,8 +20,8 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 		line := s.Text()
 		d[line] += 1
 	}
-	log.Printf("Total IDs: %d", len(d))
 
+	log.Printf("Total IDs: %d", len(d))
 	list := make([]entry, 0, len(d))
 
 	for key, value := range d {
@@ -34,35 +34,39 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	}
 
 	part1 := func() any {
+		res := 1
 		top := make([]entry, 0, 3)
+
 		if len(list) > 3 {
 			top = list[:3]
 		}
-		res := 1
+
 		log.Printf("Top 3 IDs:")
+
 		for _, e := range top {
 			log.Printf("%s: %d", e.key, e.value)
 			i, _ := strconv.Atoi(e.key)
 			res *= i
 		}
+
 		return res
 	}
 
 	part2 := func() any {
+		res := 1
 		start := len(list) - 3
-		if start < 0 {
-			start = 0
-		}
 		bot := list[start:]
 
-		res := 1
 		log.Printf("Least 3 IDs:")
+
 		for _, e := range bot {
 			log.Printf("%s: %d", e.key, e.value)
 			i, _ := strconv.Atoi(e.key)
 			res *= i
 		}
+
 		return res
 	}
+
 	return part1, part2, nil
 }

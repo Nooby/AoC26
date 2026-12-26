@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/grid"
 )
 
 func Parse(r io.Reader) (map[string][]Instruction, error) {
@@ -16,6 +16,7 @@ func Parse(r io.Reader) (map[string][]Instruction, error) {
 	for lineNo := 1; scanner.Scan(); lineNo++ {
 		fields := strings.Fields(scanner.Text())
 		name := fields[0]
+
 		var inst Instruction
 
 		switch fields[2] {
@@ -44,17 +45,21 @@ func Parse(r io.Reader) (map[string][]Instruction, error) {
 				From:  fields[4],
 			}
 		}
+
 		if _, ok := instructions[name]; !ok {
 			instructions[name] = []Instruction{}
 		}
+
 		instructions[name] = append(instructions[name], inst)
 	}
 
 	return instructions, nil
 }
 
-func parseCoord(s string) types.Coord {
-	var c types.Coord
+func parseCoord(s string) grid.Coord {
+	var c grid.Coord
+
 	_, _ = fmt.Sscanf(s, "%d,%d", &c[0], &c[1])
+
 	return c
 }

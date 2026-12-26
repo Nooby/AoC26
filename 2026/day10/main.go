@@ -4,38 +4,46 @@ import (
 	"bufio"
 	"io"
 
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/grid"
 )
 
 // ParseAreas stores each Area map in Map[y][x] order.
 func ParseAreas(r io.ReadSeeker) []Area {
 	res := make([]Area, 0)
 	area := NewArea()
+
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
 		line := scanner.Text()
 		if line == "" {
 			res = append(res, area)
 			area = NewArea()
+
 			continue
 		}
+
 		y := len(area.Map)
 		row := make([]Tile, len(line))
+
 		for x := range line {
 			tile := Tile(line[x])
 			switch tile {
 			case Robot:
-				area.Robot = append(area.Robot, types.NewCoord(x, y))
+				area.Robot = append(area.Robot, grid.NewCoord(x, y))
 			case Shelter:
-				area.Shelter = append(area.Shelter, types.NewCoord(x, y))
+				area.Shelter = append(area.Shelter, grid.NewCoord(x, y))
 			}
+
 			row[x] = tile
 		}
+
 		area.Map = append(area.Map, row)
 	}
+
 	if len(area.Map) > 0 {
 		res = append(res, area)
 	}
+
 	return res
 }
 
@@ -49,6 +57,7 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 		if err != nil {
 			return err
 		}
+
 		return result
 	}
 

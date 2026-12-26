@@ -52,11 +52,13 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 			log.Printf("parsing input: %v", err)
 			return nil
 		}
+
 		log.Println(board)
 		log.Print("----------------------------------------\n\n")
 		RepairBoard(board)
 		log.Println(board)
 		log.Println("----------------------------------------")
+
 		return TotalCosts(board)
 	}
 
@@ -66,20 +68,26 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 			log.Printf("seeking input: %v", err)
 			return nil
 		}
+
 		board, err := Parse(r)
 		if err != nil {
 			log.Printf("parsing input: %v", err)
 			return nil
 		}
+
 		RepairBoard(board)
+
 		if err := SolveSingleLoop(board); err != nil {
 			log.Printf("solving part 2: %v", err)
 			return 0
 		}
+
 		log.Print("----------------------------------------\n\n")
 		log.Println(board)
 		log.Println("----------------------------------------")
+
 		return TotalCosts(board)
 	}
+
 	return p1, p2, nil
 }

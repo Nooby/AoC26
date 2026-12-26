@@ -9,17 +9,21 @@ import (
 
 func ParseRooms(r io.Reader) (map[byte]Room, error) {
 	rooms := map[byte]Room{}
+
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
 		if scanner.Text() == "" {
 			continue
 		}
+
 		room, err := ParseRoom(scanner)
 		if err != nil {
 			return nil, err
 		}
+
 		rooms[room.name] = room
 	}
+
 	return rooms, scanner.Err()
 }
 
@@ -31,9 +35,11 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 
 	for s.Scan() {
 		log.Printf("Template line: %s", s.Text())
+
 		if s.Text() == "" {
 			break
 		}
+
 		room.template = append(room.template, append([]byte(nil), s.Bytes()...))
 	}
 
@@ -42,9 +48,11 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 	graph := make(roomGraph, size*size)
 	previous := ""
 	y := 0
+
 	for s.Scan() {
 		line := s.Text()
 		log.Printf("Layout line: %s", line)
+
 		if line == "" {
 			break
 		}
@@ -58,15 +66,18 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 			if x > 0 && line[x-1] == byte(Path) {
 				graph.addGraphEdge(node, node-1, 1)
 			}
+
 			if y > 0 && previous[x] == byte(Path) {
 				graph.addGraphEdge(node, node-size, 1)
 			}
 		}
+
 		previous = line
 		y++
 	}
 
 	mid := size / 2
+
 	doors := [sideCount]int{mid * size, mid*size + size - 1, mid, (size-1)*size + mid}
 	for from, door := range doors {
 		dist := graph.graphDistances(door)
@@ -74,5 +85,6 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 			room.base[from][to] = dist[other]
 		}
 	}
+
 	return room, nil
 }

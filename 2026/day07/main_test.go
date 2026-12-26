@@ -1,12 +1,13 @@
-package day7
+package day7_test
 
 import (
 	"bytes"
 	"os"
 	"testing"
 
+	day7 "github.com/Nooby/AoC26/2026/day07"
+	"github.com/Nooby/AoC26/grid"
 	"github.com/Nooby/AoC26/testutil"
-	"github.com/Nooby/AoC26/types"
 )
 
 func TestDay7(t *testing.T) {
@@ -14,5 +15,6 @@ func TestDay7(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Failed to open reader: %v", err)
 	}
-	testutil.AssertPart(t, Solve, bytes.NewReader(f), 1, types.Coord{10185, 13797})
+
+	testutil.AssertPart(t, day7.Solve, bytes.NewReader(f), 1, grid.Coord{10185, 13797})
 }

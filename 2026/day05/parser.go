@@ -4,30 +4,31 @@ import (
 	"bytes"
 	"fmt"
 	"io"
-	"log"
 	"strconv"
 	"strings"
 )
 
 func parseButtons(r io.ReadSeeker) ([]Button, error) {
 	b, _ := io.ReadAll(r)
-
 	b = bytes.ReplaceAll(b, []byte("["), []byte(""))
 	b = bytes.ReplaceAll(b, []byte("]"), []byte(""))
-	parts := bytes.Fields(b)
 
+	parts := bytes.Fields(b)
 	buttons := make([]Button, len(parts))
+
 	for p := range parts {
 		s := string(parts[p])
-		log.Printf("Parsing button %d: %s", p, s)
+
 		switch {
 		case s == "oct":
 			buttons[p] = func(value int) int {
 				octalDigits := strconv.FormatInt(int64(value), 8)
+
 				result, err := strconv.Atoi(octalDigits)
 				if err != nil {
 					panic(fmt.Sprintf("octal result does not fit in int: %q", octalDigits))
 				}
+
 				return result
 			}
 		case s == "bksp":
@@ -37,10 +38,12 @@ func parseButtons(r io.ReadSeeker) ([]Button, error) {
 			from, to := parts[0], parts[1]
 			buttons[p] = func(value int) int {
 				replaced := strings.ReplaceAll(strconv.Itoa(value), from, to)
+
 				result, err := strconv.Atoi(replaced)
 				if err != nil {
 					panic(fmt.Sprintf("replacement result does not fit in int: %q", replaced))
 				}
+
 				return result
 			}
 		case strings.Contains(s, "/"):
@@ -66,7 +69,9 @@ func parseButtons(r io.ReadSeeker) ([]Button, error) {
 				if value == 0 {
 					return appendedValue
 				}
+
 				result, _ := strconv.Atoi(strconv.Itoa(value) + s)
+
 				return result
 			}
 		}

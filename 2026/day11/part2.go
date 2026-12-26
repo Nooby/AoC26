@@ -61,6 +61,7 @@ func normalize(rs []interval) []interval {
 			out = append(out, r)
 		}
 	}
+
 	return out
 }
 
@@ -71,8 +72,8 @@ func countLocationIDs(target int64, program []instruction) int64 {
 	log.Printf("Start: %d", values)
 
 	for i := len(program) - 1; i >= 0; i-- {
-
 		ins := program[i]
+
 		var previous []interval
 
 		for _, r := range values {
@@ -108,5 +109,6 @@ func countLocationIDs(target int64, program []instruction) int64 {
 	for _, r := range values {
 		total += r.hi - r.lo + 1
 	}
+
 	return total
 }

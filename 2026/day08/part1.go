@@ -8,6 +8,7 @@ import (
 func Part1(seed string, start, length int) string {
 	b := []byte(seed)
 	minLength := start + length
+
 	n := 1
 	for len(b) < minLength {
 		ext := []byte(b[n-1 : n-1+n])
@@ -18,5 +19,6 @@ func Part1(seed string, start, length int) string {
 		n++
 		log.Printf("Iteration %d: %s", n, string(b))
 	}
+
 	return string(b[start-1 : start-1+length])
 }

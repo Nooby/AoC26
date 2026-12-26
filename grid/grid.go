@@ -4,8 +4,6 @@ package grid
 import (
 	"fmt"
 	"strings"
-
-	"github.com/Nooby/AoC26/types"
 )
 
 // Grid stores cells in row-major order: grid[y][x]. Rows may have different
@@ -18,7 +16,7 @@ func (g Grid[T]) InBounds(x, y int) bool {
 }
 
 // InBoundsCoord reports whether c refers to an existing cell. It supports ragged grids.
-func (g Grid[T]) InBoundsCoord(c types.Coord) bool {
+func (g Grid[T]) InBoundsCoord(c Coord) bool {
 	return c.Y() >= 0 && c.Y() < len(g) && c.X() >= 0 && c.X() < len(g[c.Y()])
 }
 
@@ -28,7 +26,7 @@ func (g Grid[T]) Get(x, y int) T {
 }
 
 // GetCoord returns the cell at c.
-func (g Grid[T]) GetCoord(c types.Coord) T {
+func (g Grid[T]) GetCoord(c Coord) T {
 	return g[c.Y()][c.X()]
 }
 
@@ -38,7 +36,7 @@ func (g Grid[T]) Set(x, y int, value T) {
 }
 
 // SetCoord sets the cell at c to value.
-func (g Grid[T]) SetCoord(c types.Coord, value T) {
+func (g Grid[T]) SetCoord(c Coord, value T) {
 	g[c.Y()][c.X()] = value
 }
 
@@ -53,10 +51,12 @@ func (g Grid[T]) String() string {
 // example, a byte grid that should render bytes as characters).
 func (g Grid[T]) Render(format func(T) string) string {
 	var out strings.Builder
+
 	for rowIndex, row := range g {
 		if rowIndex > 0 {
 			out.WriteByte('\n')
 		}
+
 		for _, cell := range row {
 			out.WriteString(format(cell))
 		}

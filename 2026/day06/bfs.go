@@ -14,6 +14,7 @@ func BFSDistance(graph map[int][]int, start int) map[int]int {
 			}
 
 			distances[neighbor] = distances[node] + 1
+
 			queue = append(queue, neighbor)
 		}
 	}

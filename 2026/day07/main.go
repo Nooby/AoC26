@@ -4,7 +4,7 @@ import (
 	"io"
 	"log"
 
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/grid"
 )
 
 type Kind int
@@ -32,10 +32,10 @@ type Instruction struct {
 	Kind Kind
 	Name string
 
-	Point types.Coord
+	Point grid.Coord
 
 	From  string
-	Delta types.Coord
+	Delta grid.Coord
 
 	Left  string
 	Right string
@@ -46,7 +46,9 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+
 	log.Printf("Parsed instructions: %v", len(m))
+
 	p1 := func() any {
 		coord, _ := Search(m, "SHOVEL")
 		return coord
@@ -56,7 +58,9 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 		if err != nil {
 			return err
 		}
+
 		return coord
 	}
+
 	return p1, p2, nil
 }

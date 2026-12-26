@@ -9,6 +9,7 @@ import (
 
 func ParseGraph(r io.Reader) (map[int][]int, error) {
 	graph := make(map[int][]int)
+
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -19,6 +20,7 @@ func ParseGraph(r io.Reader) (map[int][]int, error) {
 		if err != nil {
 			return nil, err
 		}
+
 		for _, neighbor := range neighbors {
 			neighborNode, _ := strconv.Atoi(neighbor)
 

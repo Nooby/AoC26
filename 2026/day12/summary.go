@@ -23,6 +23,7 @@ func addSearchDistances(a, b int64) int64 {
 	if a >= searchInf || b >= searchInf || a > searchInf-b {
 		return searchInf
 	}
+
 	return a + b
 }
 
@@ -45,16 +46,22 @@ func (s side) String() string {
 type roomSummary [sideCount][sideCount]int64
 
 func (s roomSummary) String() string {
-	const heading = "Doorway distances (steps; - = unreachable):"
 	var out strings.Builder
+
+	const heading = "Doorway distances (steps; - = unreachable):"
+
 	out.WriteString(heading + "\n")
 	table := tabwriter.NewWriter(&out, 0, 0, 2, ' ', 0)
+
 	for direction := left; direction <= bottom; direction++ {
 		fmt.Fprintf(table, "\t%s", direction)
 	}
+
 	fmt.Fprintln(table)
+
 	for direction, distances := range s {
 		fmt.Fprint(table, side(direction))
+
 		for _, distance := range distances {
 			if distance >= searchInf {
 				fmt.Fprint(table, "\t-")
@@ -62,9 +69,12 @@ func (s roomSummary) String() string {
 				fmt.Fprintf(table, "\t%d", distance)
 			}
 		}
+
 		fmt.Fprintln(table)
 	}
+
 	table.Flush()
+
 	return strings.TrimSuffix(out.String(), "\n")
 }
 
@@ -85,26 +95,34 @@ func (q *distanceQueue) Pop() any {
 	old := *q
 	item := old[len(old)-1]
 	*q = old[:len(old)-1]
+
 	return item
 }
 
 func (g roomGraph) String() string {
 	var out strings.Builder
+
 	out.WriteString("digraph {\n")
+
 	for node, edges := range g {
 		fmt.Fprintf(&out, "  %d;\n", node)
+
 		sorted := append([]graphEdge(nil), edges...)
 		sort.Slice(sorted, func(i, j int) bool {
 			if sorted[i].to != sorted[j].to {
 				return sorted[i].to < sorted[j].to
 			}
+
 			return sorted[i].distance < sorted[j].distance
 		})
+
 		for _, edge := range sorted {
 			fmt.Fprintf(&out, "  %d -> %d [label=\"%d\"];\n", node, edge.to, edge.distance)
 		}
 	}
+
 	out.WriteString("}")
+
 	return out.String()
 }
 
@@ -113,14 +131,17 @@ func (graph roomGraph) graphDistances(start int) []int64 {
 	for i := range dist {
 		dist[i] = searchInf
 	}
+
 	dist[start] = 0
 	queue := &distanceQueue{{to: start}}
 	heap.Init(queue)
+
 	for queue.Len() > 0 {
 		current := heap.Pop(queue).(graphEdge)
 		if current.distance != dist[current.to] {
 			continue
 		}
+
 		for _, edge := range graph[current.to] {
 			next := addSearchDistances(current.distance, edge.distance)
 			if next < dist[edge.to] {
@@ -129,6 +150,7 @@ func (graph roomGraph) graphDistances(start int) []int64 {
 			}
 		}
 	}
+
 	return dist
 }
 

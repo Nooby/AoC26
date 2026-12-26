@@ -7,20 +7,21 @@ import (
 	"strings"
 
 	"github.com/Nooby/AoC26/grid"
-	"github.com/Nooby/AoC26/types"
 )
 
 type area = grid.Grid[bool]
 
 func ParseInput(r io.Reader) (area, error) {
+	var a area
+
 	data, err := io.ReadAll(r)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read input: %w", err)
 	}
 
-	input := string(data)
-	var a area
 	width := -1
+	input := string(data)
+
 	for l, line := range strings.Split(input, "\n") {
 		line = strings.TrimSpace(line)
 		if line == "" {
@@ -34,6 +35,7 @@ func ParseInput(r io.Reader) (area, error) {
 		}
 
 		row := make([]bool, width)
+
 		for col, cell := range line {
 			switch cell {
 			case '#':
@@ -44,6 +46,7 @@ func ParseInput(r io.Reader) (area, error) {
 				return nil, fmt.Errorf("invalid character at %d:%d: %c", l, col, cell)
 			}
 		}
+
 		a = append(a, row)
 	}
 
@@ -52,15 +55,18 @@ func ParseInput(r io.Reader) (area, error) {
 	}
 
 	log.Printf("Parsed grid: %dx%d", width, len(a))
+
 	return a, nil
 }
 
 func CountGridAlignedSquares(grid area) int {
+	count := 0
+
 	if len(grid) == 0 {
 		log.Printf("Grid is empty, returning 0")
 		return 0
 	}
-	count := 0
+
 	for y, row := range grid {
 		for x := range row {
 			if grid.Get(x, y) {
@@ -71,6 +77,7 @@ func CountGridAlignedSquares(grid area) int {
 
 					if grid.Get(right, y) && grid.Get(x, bottom) && grid.Get(right, bottom) {
 						log.Printf("Found tree at %d:%d to %d:%d", x, y, right, bottom)
+
 						count++
 					}
 				}
@@ -81,22 +88,24 @@ func CountGridAlignedSquares(grid area) int {
 	return count
 }
 
-func CountRotatedSquares(grid area) int {
-	if len(grid) == 0 || len(grid[0]) == 0 {
+func CountRotatedSquares(a area) int {
+	if len(a) == 0 || len(a[0]) == 0 {
 		log.Printf("Grid is empty, returning 0")
 		return 0
 	}
 
-	var trees []types.Coord
-	for y, row := range grid {
+	var trees []grid.Coord
+
+	for y, row := range a {
 		for x := range row {
-			if grid.Get(x, y) {
-				trees = append(trees, types.NewCoord(x, y))
+			if a.Get(x, y) {
+				trees = append(trees, grid.NewCoord(x, y))
 			}
 		}
 	}
 
 	count := 0
+
 	for i, tA := range trees {
 		for j := i + 1; j < len(trees); j++ {
 			tB := trees[j]
@@ -113,12 +122,13 @@ func CountRotatedSquares(grid area) int {
 			bY := (tA.Y() + tB.Y() + dx) / 2
 			cX := (tA.X() + tB.X() + dy) / 2
 			cY := (tA.Y() + tB.Y() - dx) / 2
-			b := types.NewCoord(bX, bY)
-			c := types.NewCoord(cX, cY)
+			b := grid.NewCoord(bX, bY)
+			c := grid.NewCoord(cX, cY)
 
-			if grid.InBoundsCoord(b) && grid.InBoundsCoord(c) {
-				if grid.GetCoord(b) && grid.GetCoord(c) {
+			if a.InBoundsCoord(b) && a.InBoundsCoord(c) {
+				if a.GetCoord(b) && a.GetCoord(c) {
 					log.Printf("Found tree at %d:%d to %d:%d", tA.X(), tA.Y(), tB.X(), tB.Y())
+
 					count++
 				}
 			}
@@ -133,6 +143,7 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to parse input: %w", err)
 	}
+
 	return func() any {
 			return CountGridAlignedSquares(grid)
 		},

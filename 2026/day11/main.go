@@ -29,12 +29,14 @@ func (i instruction) String() string {
 		sb.WriteString(i.operation)
 		sb.WriteString(" acc")
 	}
+
 	if i.cond != "" {
 		sb.WriteString(" if acc ")
 		sb.WriteString(i.cond)
 		sb.WriteString(" ")
 		sb.WriteString(strconv.Itoa(int(i.condOperand)))
 	}
+
 	return sb.String()
 }
 
@@ -61,6 +63,7 @@ func swap(s string) string {
 func Parse(r io.ReadSeeker) ([]instruction, error) {
 	scanner := bufio.NewScanner(r)
 	program := []instruction{}
+
 	for scanner.Scan() {
 		line := scanner.Text()
 		if line == "" {
@@ -69,6 +72,7 @@ func Parse(r io.ReadSeeker) ([]instruction, error) {
 		// acc = acc + 48 if acc < 460
 		// 0   1  2  3  4 5   6  7  8
 		parts := strings.Split(line, " ")
+
 		inst := instruction{
 			operation: parts[3],
 			accFirst:  parts[2] == "acc",
@@ -88,8 +92,10 @@ func Parse(r io.ReadSeeker) ([]instruction, error) {
 				inst.condOperand = Atoi(parts[6])
 			}
 		}
+
 		program = append(program, inst)
 	}
+
 	return program, nil
 }
 

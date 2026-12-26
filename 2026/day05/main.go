@@ -22,6 +22,7 @@ func Part1(buttons []Button) int {
 
 				if !nextSet[result] {
 					nextSet[result] = true
+
 					nextFrontier = append(nextFrontier, result)
 				}
 			}
@@ -34,11 +35,13 @@ func Part1(buttons []Button) int {
 	for value := range reachable {
 		sum += value
 	}
+
 	return sum
 }
 
 func Part2(buttons []Button) int {
 	const maxValue = 9999
+
 	reachable := map[int]bool{0: true}
 	frontier := []int{0}
 
@@ -49,8 +52,10 @@ func Part2(buttons []Button) int {
 			if result > maxValue {
 				continue
 			}
+
 			if !reachable[result] {
 				reachable[result] = true
+
 				frontier = append(frontier, result)
 			}
 		}
@@ -60,6 +65,7 @@ func Part2(buttons []Button) int {
 	for value := range reachable {
 		sum += value
 	}
+
 	return sum
 }
 
@@ -68,7 +74,9 @@ func Solve(r io.ReadSeeker) (func() any, func() any, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+
 	log.Printf("Parsed %d buttons", len(buttons))
+
 	p1 := func() any {
 		return Part1(buttons)
 	}

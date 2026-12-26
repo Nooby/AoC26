@@ -1,3 +1,4 @@
+// Package Y2026 contains the solutions for Advent of Code 2026.
 package Y2026
 
 import (
@@ -13,10 +14,11 @@ import (
 	day10 "github.com/Nooby/AoC26/2026/day10"
 	day11 "github.com/Nooby/AoC26/2026/day11"
 	day12 "github.com/Nooby/AoC26/2026/day12"
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/cli"
 )
 
-var Solutions = map[int]types.Solution{
+// Solutions is a map of day numbers to their corresponding solution functions.
+var Solutions = map[int]cli.Solution{
 	1:  day1.Solve,
 	2:  day2.Solve,
 	3:  day3.Solve,

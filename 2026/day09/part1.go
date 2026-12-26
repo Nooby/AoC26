@@ -4,7 +4,6 @@ import (
 	"log"
 
 	"github.com/Nooby/AoC26/grid"
-	"github.com/Nooby/AoC26/types"
 )
 
 func connects(tile Tile, dir grid.Direction) bool {
@@ -27,12 +26,13 @@ func connects(tile Tile, dir grid.Direction) bool {
 }
 
 func adjacentPosition(x, y int, dir grid.Direction) (int, int) {
-	next := types.Coord{x, y}.Add(dir.Delta())
+	next := grid.Coord{x, y}.Add(dir.Delta())
 	return next.X(), next.Y()
 }
 
 func inferTile(board Board, x, y int) Tile {
 	var required, forbidden [4]bool
+
 	for _, dir := range grid.CardinalDirections {
 		nx, ny := adjacentPosition(x, y, dir)
 
@@ -55,35 +55,45 @@ func inferTile(board Board, x, y int) Tile {
 			}
 		}
 	}
+
 	candidates := []Tile{NorthSouth, EastWest, NorthEast, NorthWest, SouthEast, SouthWest}
+
 	var matchingCandidates []Tile
+
 	for _, candidate := range candidates {
 		valid := true
+
 		for _, dir := range grid.CardinalDirections {
 			if required[dir] && !connects(candidate, dir) {
 				valid = false
 				break
 			}
+
 			if forbidden[dir] && connects(candidate, dir) {
 				valid = false
 				break
 			}
 		}
+
 		if valid {
 			matchingCandidates = append(matchingCandidates, candidate)
 		}
 	}
+
 	if len(matchingCandidates) == 1 {
 		return matchingCandidates[0]
 	}
+
 	return Damaged
 }
 
 func RepairBoard(board Board) {
 	iterations := 0
+
 	repairCount := 1
 	for repairCount > 0 {
 		repairCount = 0
+
 		for y, row := range board {
 			for x := range row {
 				if board.Get(x, y) != Damaged {
@@ -91,11 +101,13 @@ func RepairBoard(board Board) {
 				}
 
 				board.Set(x, y, inferTile(board, x, y))
+
 				if board.Get(x, y) != Damaged {
 					repairCount++
 				}
 			}
 		}
+
 		iterations++
 		log.Printf("Iteration %d: Repaired %d tiles", iterations, repairCount)
 	}
@@ -103,9 +115,11 @@ func RepairBoard(board Board) {
 
 func TotalCosts(board Board) int64 {
 	var totalCost int64
+
 	for row := range board {
 		for col := range board[row] {
 			var baseCost int64
+
 			switch board[row][col] {
 			case NorthSouth:
 				baseCost = 2
@@ -122,6 +136,7 @@ func TotalCosts(board Board) int64 {
 			default:
 				continue
 			}
+
 			positionFactor := int64(1 + row + 1000*col)
 			totalCost += baseCost * positionFactor
 		}

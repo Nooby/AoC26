@@ -4,16 +4,17 @@ import (
 	"log"
 	"slices"
 
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/grid"
 )
 
 // Search computes the coordinates of the target based on the provided instructions.
 // Can only handle Part 1.
-func Search(m map[string][]Instruction, target string) (types.Coord, bool) {
+func Search(m map[string][]Instruction, target string) (grid.Coord, bool) {
 	if _, ok := m[target]; !ok {
 		log.Printf("Target %s not found in instructions", target)
-		return types.Coord{}, false
+		return grid.Coord{}, false
 	}
+
 	deps := []string{target}
 	queue := []string{target}
 
@@ -25,12 +26,13 @@ func Search(m map[string][]Instruction, target string) (types.Coord, bool) {
 		if !ok {
 			continue
 		}
-		instruction := instructions[0]
+
 		if len(instructions) > 1 {
 			log.Printf("Warning: Multiple instructions for %s, using the first one", current)
-			return types.Coord{}, false
+			return grid.Coord{}, false
 		}
 
+		instruction := instructions[0]
 		switch instruction.Kind {
 		case OffsetFrom:
 			queue = append(queue, instruction.From)
@@ -52,12 +54,13 @@ func Search(m map[string][]Instruction, target string) (types.Coord, bool) {
 		if !ok {
 			continue
 		}
-		instruction := instructions[0]
+
 		if len(instructions) > 1 {
 			log.Printf("Warning: Multiple instructions for %s, using the first one", current)
-			return types.Coord{}, false
+			return grid.Coord{}, false
 		}
 
+		instruction := instructions[0]
 		switch instruction.Kind {
 		case OffsetFrom:
 			from := m[instruction.From][0]

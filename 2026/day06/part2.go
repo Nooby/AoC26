@@ -6,43 +6,43 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/Nooby/AoC26/types"
+	"github.com/Nooby/AoC26/grid"
 )
 
 type orientation struct {
 	name     string
-	mapCoord func(types.Coord) types.Coord
+	mapCoord func(grid.Coord) grid.Coord
 }
 
 var orientations = []orientation{
-	{"identity", func(c types.Coord) types.Coord { return types.Coord{c[0], c[1]} }},
-	{"rotate 90° counterclockwise", func(c types.Coord) types.Coord {
-		return types.Coord{-c[1], c[0]}
+	{"identity", func(c grid.Coord) grid.Coord { return grid.Coord{c[0], c[1]} }},
+	{"rotate 90° counterclockwise", func(c grid.Coord) grid.Coord {
+		return grid.Coord{-c[1], c[0]}
 	}},
-	{"rotate 180°", func(c types.Coord) types.Coord {
-		return types.Coord{-c[0], -c[1]}
+	{"rotate 180°", func(c grid.Coord) grid.Coord {
+		return grid.Coord{-c[0], -c[1]}
 	}},
-	{"rotate 90° clockwise", func(c types.Coord) types.Coord {
-		return types.Coord{c[1], -c[0]}
+	{"rotate 90° clockwise", func(c grid.Coord) grid.Coord {
+		return grid.Coord{c[1], -c[0]}
 	}},
-	{"reflect across x-axis", func(c types.Coord) types.Coord {
-		return types.Coord{c[0], -c[1]}
+	{"reflect across x-axis", func(c grid.Coord) grid.Coord {
+		return grid.Coord{c[0], -c[1]}
 	}},
-	{"reflect across y-axis", func(c types.Coord) types.Coord {
-		return types.Coord{-c[0], c[1]}
+	{"reflect across y-axis", func(c grid.Coord) grid.Coord {
+		return grid.Coord{-c[0], c[1]}
 	}},
-	{"reflect across y=x", func(c types.Coord) types.Coord {
-		return types.Coord{c[1], c[0]}
+	{"reflect across y=x", func(c grid.Coord) grid.Coord {
+		return grid.Coord{c[1], c[0]}
 	}},
-	{"reflect across y=-x", func(c types.Coord) types.Coord {
-		return types.Coord{-c[1], -c[0]}
+	{"reflect across y=-x", func(c grid.Coord) grid.Coord {
+		return grid.Coord{-c[1], -c[0]}
 	}},
 }
 
 func OrientGrid(
-	coordinates map[int]types.Coord,
-	targets map[int]types.Coord,
-) (map[int]types.Coord, string, error) {
+	coordinates map[int]grid.Coord,
+	targets map[int]grid.Coord,
+) (map[int]grid.Coord, string, error) {
 	if len(targets) == 0 {
 		return nil, "", fmt.Errorf("no target coordinates provided")
 	}
@@ -56,6 +56,7 @@ func OrientGrid(
 		translation := targets[anchorID].Sub(rotatedAnchor)
 
 		matches := true
+
 		for id, target := range targets {
 			source, exists := coordinates[id]
 			if !exists {
@@ -63,6 +64,7 @@ func OrientGrid(
 			}
 
 			rotated := orientation.mapCoord(source)
+
 			actual := rotated.Add(translation)
 			if actual != target {
 				matches = false
@@ -71,11 +73,13 @@ func OrientGrid(
 		}
 
 		if matches {
-			result := make(map[int]types.Coord, len(coordinates))
+			result := make(map[int]grid.Coord, len(coordinates))
+
 			for id, source := range coordinates {
 				rotated := orientation.mapCoord(source)
 				result[id] = rotated.Add(translation)
 			}
+
 			return result, orientation.name, nil
 		}
 	}

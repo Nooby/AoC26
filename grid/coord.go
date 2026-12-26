@@ -1,5 +1,4 @@
-// Package types contains common types used in Advent of Code.
-package types
+package grid
 
 import "fmt"
 

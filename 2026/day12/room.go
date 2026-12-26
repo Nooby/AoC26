@@ -26,10 +26,12 @@ func (r Room) String() string {
 
 func (r Room) RenderTemplate() string {
 	var out strings.Builder
+
 	for rowindex, row := range r.template {
 		if rowindex > 0 {
 			out.WriteByte('\n')
 		}
+
 		for _, tile := range row {
 			out.WriteByte(tile)
 		}

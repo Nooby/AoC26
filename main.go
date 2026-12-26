@@ -1,3 +1,4 @@
+// Package main implements the command line interface for AoC26.
 package main
 
 import (
@@ -6,10 +7,9 @@ import (
 
 	Y2026 "github.com/Nooby/AoC26/2026"
 	cli "github.com/Nooby/AoC26/cli"
-	"github.com/Nooby/AoC26/types"
 )
 
-var solvers = map[int]map[int]types.Solution{
+var solvers = map[int]cli.Solutions{
 	2026: Y2026.Solutions,
 }
 

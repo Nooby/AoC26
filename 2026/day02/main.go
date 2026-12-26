@@ -70,7 +70,7 @@ func part2(r io.Reader) int {
 	current := 0
 	total := 0
 
-	for step := 0; step < instCount; step++ {
+	for step := range instCount {
 		bestIndex := -1
 		bestDistance := -1
 

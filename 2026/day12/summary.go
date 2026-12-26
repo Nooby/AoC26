@@ -54,26 +54,40 @@ func (s roomSummary) String() string {
 	table := tabwriter.NewWriter(&out, 0, 0, 2, ' ', 0)
 
 	for direction := left; direction <= bottom; direction++ {
-		fmt.Fprintf(table, "\t%s", direction)
+		if _, err := fmt.Fprintf(table, "\t%s", direction); err != nil {
+			panic(err)
+		}
 	}
 
-	fmt.Fprintln(table)
+	if _, err := fmt.Fprintln(table); err != nil {
+		panic(err)
+	}
 
 	for direction, distances := range s {
-		fmt.Fprint(table, side(direction))
+		if _, err := fmt.Fprint(table, side(direction)); err != nil {
+			panic(err)
+		}
 
 		for _, distance := range distances {
 			if distance >= searchInf {
-				fmt.Fprint(table, "\t-")
+				if _, err := fmt.Fprint(table, "\t-"); err != nil {
+					panic(err)
+				}
 			} else {
-				fmt.Fprintf(table, "\t%d", distance)
+				if _, err := fmt.Fprintf(table, "\t%d", distance); err != nil {
+					panic(err)
+				}
 			}
 		}
 
-		fmt.Fprintln(table)
+		if _, err := fmt.Fprintln(table); err != nil {
+			panic(err)
+		}
 	}
 
-	table.Flush()
+	if err := table.Flush(); err != nil {
+		panic(err)
+	}
 
 	return strings.TrimSuffix(out.String(), "\n")
 }

@@ -34,7 +34,7 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 	s.Scan() // skip the empty line
 
 	for s.Scan() {
-		log.Printf("Template line: %s", s.Text())
+		log.Printf("Template line: %s", s.Text()) //nolint:gosec // input is trusted
 
 		if s.Text() == "" {
 			break
@@ -51,13 +51,13 @@ func ParseRoom(s *bufio.Scanner) (Room, error) {
 
 	for s.Scan() {
 		line := s.Text()
-		log.Printf("Layout line: %s", line)
+		log.Printf("Layout line: %s", line) //nolint:gosec // input is trusted
 
 		if line == "" {
 			break
 		}
 
-		for x := 0; x < len(line); x++ {
+		for x := range len(line) {
 			if line[x] != byte(Path) {
 				continue
 			}

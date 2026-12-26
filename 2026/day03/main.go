@@ -1,6 +1,7 @@
 package day3
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -51,7 +52,7 @@ func ParseInput(r io.Reader) (area, error) {
 	}
 
 	if len(a) == 0 {
-		return nil, fmt.Errorf("grid is empty")
+		return nil, errors.New("grid is empty")
 	}
 
 	log.Printf("Parsed grid: %dx%d", width, len(a))

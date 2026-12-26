@@ -11,7 +11,7 @@ func Part1(buttons []Button) int {
 	reachable := map[int]bool{0: true}
 	frontier := []int{0}
 
-	for presses := 0; presses < 3; presses++ {
+	for range 3 {
 		nextSet := make(map[int]bool)
 		nextFrontier := make([]int, 0)
 

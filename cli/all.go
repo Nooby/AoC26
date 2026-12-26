@@ -29,7 +29,7 @@ func AllRunner(solvers map[int]Solution, output io.Writer, year int) error {
 	for _, day := range days {
 		inputPath := fmt.Sprintf("%d/day%02d/input.txt", year, day)
 
-		input, err := os.ReadFile(inputPath)
+		input, err := os.ReadFile(inputPath) //nolint:gosec // input files are not sensitive
 		if err != nil {
 			return fmt.Errorf("read %s: %w", inputPath, err)
 		}

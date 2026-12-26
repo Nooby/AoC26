@@ -2,6 +2,7 @@ package day10
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/Nooby/AoC26/grid"
@@ -50,12 +51,14 @@ func (a Area) PossibleMoves(p grid.Coord) map[Direction]grid.Coord {
 }
 
 func (a Area) String() string {
-	out := a.Map.String()
+	out := strings.Builder{}
+	out.WriteString(a.Map.String())
+
 	for _, robot := range a.Robot {
-		out += fmt.Sprintf("\nRobot at (%s)", robot)
+		fmt.Fprintf(&out, "\nRobot at (%s)", robot)
 	}
 
-	return out
+	return out.String()
 }
 
 func combineArrows(dir1, dir2 rune) rune {
@@ -120,7 +123,7 @@ func (a Area) PrintPath(arrows map[grid.Coord]rune) string {
 }
 
 func (a Area) Bytes() string {
-	return a.Map.Render(func(t Tile) string { return fmt.Sprint(byte(t)) })
+	return a.Map.Render(func(t Tile) string { return strconv.FormatUint(uint64(byte(t)), 10) })
 }
 
 func (a Area) isOpen(position grid.Coord) bool {

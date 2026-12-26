@@ -1,6 +1,7 @@
 package day6
 
 import (
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -44,7 +45,7 @@ func OrientGrid(
 	targets map[int]grid.Coord,
 ) (map[int]grid.Coord, string, error) {
 	if len(targets) == 0 {
-		return nil, "", fmt.Errorf("no target coordinates provided")
+		return nil, "", errors.New("no target coordinates provided")
 	}
 
 	anchorIDs := slices.Collect(maps.Keys(targets))
@@ -84,5 +85,5 @@ func OrientGrid(
 		}
 	}
 
-	return nil, "", fmt.Errorf("no rotation/reflection matches all target coordinates")
+	return nil, "", errors.New("no rotation/reflection matches all target coordinates")
 }

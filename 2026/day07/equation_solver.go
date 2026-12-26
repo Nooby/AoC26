@@ -1,7 +1,7 @@
 package day7
 
 import (
-	"fmt"
+	"errors"
 	"maps"
 	"slices"
 	"sort"
@@ -113,11 +113,11 @@ func GaussianEliminationSolver(m map[string][]Instruction) (grid.Coord, error) {
 	}
 
 	if !names["X"] {
-		return grid.Coord{}, fmt.Errorf("no instruction references X")
+		return grid.Coord{}, errors.New("no instruction references X")
 	}
 
 	orderedNames := slices.Collect(maps.Keys(names))
-	slices.DeleteFunc(orderedNames, func(name string) bool { return name == "X" })
+	orderedNames = slices.DeleteFunc(orderedNames, func(name string) bool { return name == "X" })
 
 	sort.Strings(orderedNames)
 	orderedNames = append(orderedNames, "X")
@@ -179,18 +179,18 @@ func GaussianEliminationSolver(m map[string][]Instruction) (grid.Coord, error) {
 		}
 
 		if len(row.coefficients) == 0 && (row.result[0] != 0 || row.result[1] != 0) {
-			return grid.Coord{}, fmt.Errorf("inconsistent position constraints")
+			return grid.Coord{}, errors.New("inconsistent position constraints")
 		}
 	}
 
 	row, ok := pivots[indices["X"]]
 	if !ok {
-		return grid.Coord{}, fmt.Errorf("position of X is not uniquely determined")
+		return grid.Coord{}, errors.New("position of X is not uniquely determined")
 	}
 
 	coefficient := row.coefficients[indices["X"]]
 	if coefficient != 1 {
-		return grid.Coord{}, fmt.Errorf("position of X is not uniquely determined")
+		return grid.Coord{}, errors.New("position of X is not uniquely determined")
 	}
 
 	return row.result, nil

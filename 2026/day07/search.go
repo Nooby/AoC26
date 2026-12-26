@@ -34,6 +34,8 @@ func Search(m map[string][]Instruction, target string) (grid.Coord, bool) {
 
 		instruction := instructions[0]
 		switch instruction.Kind {
+		case At:
+			// No dependencies to add for At kind
 		case OffsetFrom:
 			queue = append(queue, instruction.From)
 			deps = append(deps, instruction.From)
@@ -62,6 +64,8 @@ func Search(m map[string][]Instruction, target string) (grid.Coord, bool) {
 
 		instruction := instructions[0]
 		switch instruction.Kind {
+		case At:
+			// No action needed for At kind
 		case OffsetFrom:
 			from := m[instruction.From][0]
 

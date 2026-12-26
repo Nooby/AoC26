@@ -32,6 +32,8 @@ func ParseAreas(r io.ReadSeeker) []Area {
 				area.Robot = append(area.Robot, grid.NewCoord(x, y))
 			case Shelter:
 				area.Shelter = append(area.Shelter, grid.NewCoord(x, y))
+			case Path, Crystals:
+				// Do nothing
 			}
 
 			row[x] = tile

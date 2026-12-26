@@ -1,6 +1,7 @@
 package day12
 
 import (
+	"errors"
 	"fmt"
 	"log"
 
@@ -19,7 +20,7 @@ func summarizeTemplate(template grid.Grid[byte], children map[byte]roomSummary, 
 			child := children[name]
 			start := sideCount * (y*size + x)
 
-			for from := 0; from < sideCount; from++ {
+			for from := range sideCount {
 				for to := from + 1; to < sideCount; to++ {
 					if child[from][to] < searchInf {
 						graph.addGraphEdge(start+from, start+to, child[from][to])
@@ -83,7 +84,7 @@ func shortestCrossing(rooms map[byte]Room, root byte, expansions int) (int64, er
 	log.Printf("Final: %s", children[root])
 
 	if answer == searchInf {
-		return 0, fmt.Errorf("no path from the left edge to the right edge")
+		return 0, errors.New("no path from the left edge to the right edge")
 	}
 
 	return answer, nil

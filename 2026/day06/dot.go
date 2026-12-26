@@ -22,7 +22,7 @@ func renderDot(graph map[int][]int, directory string) (err error) {
 		return fmt.Errorf("graph output path %q is not a directory", directory)
 	}
 
-	f, err := os.Create(filepath.Join(directory, "day6_graph.dot"))
+	f, err := os.Create(filepath.Join(directory, "day6_graph.dot")) //nolint:gosec // directory is not user input
 	if err != nil {
 		return fmt.Errorf("create graph.dot: %w", err)
 	}

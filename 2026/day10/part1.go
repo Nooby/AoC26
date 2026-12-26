@@ -2,6 +2,7 @@ package day10
 
 import (
 	"log"
+	"maps"
 
 	"github.com/Nooby/AoC26/grid"
 )
@@ -51,9 +52,11 @@ func Part1(areas []Area) int {
 		for _, robot := range area.Robot {
 			path, found := area.BFS(robot, Shelter)
 			if found {
-				for k, v := range area.PathToArrows(robot, path) {
-					arrows[k] = v
-				}
+				arr := area.PathToArrows(robot, path)
+				maps.Copy(arrows, arr)
+				// for k, v := range area.PathToArrows(robot, path) {
+				// 	arrows[k] = v
+				// }
 
 				steps += len(path)
 			}

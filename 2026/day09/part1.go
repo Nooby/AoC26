@@ -20,7 +20,9 @@ func connects(tile Tile, dir grid.Direction) bool {
 		return dir == grid.South || dir == grid.East
 	case SouthWest:
 		return dir == grid.South || dir == grid.West
-	default: // Damaged or obstruction
+	case Damaged, Obstruction:
+		return false
+	default:
 		return false
 	}
 }
@@ -47,7 +49,7 @@ func inferTile(board Board, x, y int) Tile {
 			// Do nothing, we can't infer anything from a damaged tile
 		case Obstruction:
 			forbidden[dir] = true
-		default:
+		case NorthSouth, EastWest, NorthEast, NorthWest, SouthEast, SouthWest:
 			if connects(adjacentTile, dir.Opposite()) {
 				required[dir] = true
 			} else {
@@ -133,7 +135,7 @@ func TotalCosts(board Board) int64 {
 				baseCost = 11
 			case NorthWest:
 				baseCost = 13
-			default:
+			case Damaged, Obstruction:
 				continue
 			}
 

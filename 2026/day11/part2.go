@@ -2,6 +2,7 @@ package day11
 
 import (
 	"log"
+	"slices"
 	"sort"
 )
 
@@ -71,9 +72,7 @@ func countLocationIDs(target int64, program []instruction) int64 {
 	values := []interval{{lo: target, hi: target}}
 	log.Printf("Start: %d", values)
 
-	for i := len(program) - 1; i >= 0; i-- {
-		ins := program[i]
-
+	for i, ins := range slices.Backward(program) {
 		var previous []interval
 
 		for _, r := range values {

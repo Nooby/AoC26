@@ -1,19 +1,35 @@
 version: "2"
 linters:
-  default: fast
   enable:
+    - modernize
+    - perfsprint
+    - gosec
+    - govet
+    - errcheck
+    - staticcheck
+    - ineffassign
+    - unused
+    - asciicheck
+    - copyloopvar
+    - decorder
+    - dupl
+    - embeddedstructfieldcheck
+    - funcorder
+    - godoclint
+    - godox
+    - intrange
+    - iotamixing
+    - lll
+    - nolintlint
     - wsl_v5
-    - gomodguard_v2
+    - exhaustive
   settings:
     wsl_v5:
-      allow-first-in-block: true
-      allow-whole-block: false
       branch-max-lines: 2
   disable:
     - depguard
     - mnd
     - cyclop
-    - funlen
     - gocognit
     - nlreturn
     - gomodguard

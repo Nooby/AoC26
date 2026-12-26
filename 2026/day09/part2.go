@@ -1,6 +1,7 @@
 package day9
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/Nooby/AoC26/grid"
@@ -43,11 +44,11 @@ func SolveSingleLoop(board Board) error {
 	}
 
 	if openCells < 4 {
-		return fmt.Errorf("board has too few trace tiles for a loop")
+		return errors.New("board has too few trace tiles for a loop")
 	}
 
 	if !solveLoopDomains(domains, size, openCells) {
-		return fmt.Errorf("no single-loop solution exists")
+		return errors.New("no single-loop solution exists")
 	}
 
 	for y := range board {

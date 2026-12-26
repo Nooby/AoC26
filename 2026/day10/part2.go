@@ -2,8 +2,9 @@ package day10
 
 import (
 	"container/heap"
-	"fmt"
+	"errors"
 	"log"
+	"maps"
 
 	"github.com/Nooby/AoC26/grid"
 )
@@ -53,9 +54,8 @@ func Part2(areas []Area) (int, error) {
 		log.Printf("Area %d: %v\n", i+1, path)
 
 		for _, robot := range area.Robot {
-			for k, v := range area.PathToArrows(robot, path) {
-				arrows[k] = v
-			}
+			a := area.PathToArrows(robot, path)
+			maps.Copy(arrows, a)
 		}
 
 		log.Printf("Area %d:\n%s\n", i+1, area.PrintPath(arrows))
@@ -112,7 +112,7 @@ func (a Area) MinimumBroadcastInstructions() ([]Direction, error) {
 		}
 	}
 
-	return nil, fmt.Errorf("no valid broadcast solution")
+	return nil, errors.New("no valid broadcast solution")
 }
 
 func (a Area) shelterDistances() map[grid.Coord]int {

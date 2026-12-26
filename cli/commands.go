@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -26,7 +27,7 @@ func NewCommand(solvers map[int]Solutions) *cobra.Command {
 		Short: "Run every available part and report its runtime",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
-				return fmt.Errorf("usage: aoc <year>")
+				return errors.New("usage: aoc <year>")
 			}
 
 			return nil
@@ -50,7 +51,7 @@ func NewCommand(solvers map[int]Solutions) *cobra.Command {
 		SilenceUsage:  false,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
-				return fmt.Errorf("usage: aoc [-v] [-f input-file | -s input-string] <day>")
+				return errors.New("usage: aoc [-v] [-f input-file | -s input-string] <day>")
 			}
 
 			return nil
@@ -82,7 +83,7 @@ func NewCommand(solvers map[int]Solutions) *cobra.Command {
 			}
 
 			if cmd.Flags().Changed("file") && cmd.Flags().Changed("string") {
-				return fmt.Errorf("use either -f or -s, not both")
+				return errors.New("use either -f or -s, not both")
 			}
 
 			if !verbose {
@@ -95,7 +96,7 @@ func NewCommand(solvers map[int]Solutions) *cobra.Command {
 			} else {
 				inputPath := fmt.Sprintf("%d/day%02d/%s", year, day, inputFile)
 
-				input, err := os.ReadFile(inputPath)
+				input, err := os.ReadFile(inputPath) //nolint:gosec // input files are trusted
 				if err != nil {
 					return fmt.Errorf("read %s: %w", inputPath, err)
 				}
